@@ -13,7 +13,9 @@
     const words = norm(search.value.trim()).split(/\s+/).filter(Boolean);
     const matches = rows.filter(
       (row) =>
-        (selection === "all" || row.dataset.group === selection) &&
+        (selection === "all" ||
+          row.dataset.group === selection ||
+          (selection === "public" && row.dataset.public === "true")) &&
         words.every((word) => norm(row.dataset.search).includes(word)),
     );
     const show = new Set(matches);
@@ -51,43 +53,20 @@
   render();
 })();
 
-// Progressive motion: never hide or disable a case while waiting for the observer.
+// Keep the featured work still until the visitor chooses a different project.
 (() => {
-  "use strict";
-  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (preference.matches || !("IntersectionObserver" in window)) return;
-  const cases = [...document.querySelectorAll(".case")];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (preference.matches) return;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        if (
-          document.documentElement.dataset.motion !== "paused" &&
-          !entry.target.matches(":focus-within")
-        ) {
-          entry.target.classList.add("enters-view");
-        }
-      }
-    },
-    { threshold: 0.16 },
-  );
-  for (const card of cases) {
-    observer.observe(card);
-    card.addEventListener("animationend", (event) => {
-      if (event.animationName === "case-enter")
-        card.classList.remove("enters-view");
-    });
-    card.addEventListener("focusin", () =>
-      card.classList.remove("enters-view"),
-    );
-  }
-  preference.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    observer.disconnect();
-    for (const card of cases) card.classList.remove("enters-view");
-  });
+  const slides = [...document.querySelectorAll(".showcase")];
+  const controls = document.querySelector(".stepper");
+  if (slides.length < 2) return;
+  let current = 0;
+  const show = (step) => {
+    slides[current].hidden = true;
+    current = (current + step + slides.length) % slides.length;
+    slides[current].hidden = false;
+  };
+  controls.firstElementChild.addEventListener("click", () => show(-1));
+  controls.lastElementChild.addEventListener("click", () => show(1));
+  controls.hidden = false;
 })();
 
 // Ambient telemetry is enhanced only when we can reliably stop it offscreen.
@@ -123,10 +102,6 @@
   observer.observe(board);
   button.addEventListener("click", () => {
     paused = !paused;
-    if (paused)
-      document
-        .querySelectorAll(".enters-view")
-        .forEach((element) => element.classList.remove("enters-view"));
     try {
       if (paused) localStorage.setItem(storageKey, "paused");
       else localStorage.removeItem(storageKey);

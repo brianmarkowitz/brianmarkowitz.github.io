@@ -1,23 +1,37 @@
-# Brian Markowitz · Engineering Portfolio
+# Brian Markowitz · Engineering portfolio
 
-A static GitHub Pages portfolio. The home page leads with three featured software case studies and links to an accessible, searchable project gallery that shows all project cards and images by default. Each project has its own shareable HTML URL; all writing and links remain available when JavaScript is disabled.
+A static GitHub Pages site with three featured case studies, a searchable gallery, and 28 shareable project pages. The featured work changes only when a visitor selects an arrow. Without JavaScript all three links and all 28 cards remain available. The animated architecture diagram in About respects reduced motion and has a persistent pause control.
 
-## Maintenance
+## Updating the site
 
-- Edit `scripts/editorial.cjs` to change project descriptions, role, technology, ordering, featured work, approved public destinations, or visual provenance. `projects.js` retains the original inventory. A new project should not link out unless its destination is deliberately included in the public allowlist.
-- Place vetted assets in `static/portfolio/`. Label actual App Store, current product, and archival screenshots distinctly. Diagrams and generated images should be labeled as illustrations. Do not add protected dashboards or private data. Add a vetted hero visual to `media[id]` and optional detail images to `overrides[id].gallery`. Use an accurate type and alt text plus actual width and height. The build accepts only labeled illustrations on entries without an approved public destination.
-- `node scripts/build-portfolio.cjs` regenerates `index.html`, `work/*/index.html`, and the Markdown inventory. Commit the generated pages alongside source edits. GitHub Pages serves the checked-in files without a build step.
-- `styles.css` defines the responsive design and reduced-motion/print alternatives. `portfolio.js` progressively enhances only the index search, filters, and results count.
-- Preview: `python3 -m http.server 8000 --bind 127.0.0.1`. Open the home page, a case-study deep link, and the project index at narrow and wide sizes.
+1. Edit the inventory in `projects.js` and the presentation, ordering, and public destination allowlist in `scripts/editorial.cjs`. Preserve existing slugs when renaming a project. The featured list controls the homepage and the next case links.
+2. Add vetted local images to `static/portfolio/` and include the source path, type, dimensions, caption, and descriptive alt text. The build requires a screenshot and HTTPS destination for public entries. For project overviews without an outbound link, use a reviewed screenshot from `scripts/reviewed-screens.cjs` or a labeled illustration. The screenshot exception is scoped to the exact project, asset path and type. Review the image itself before adding it, including every record, identifier and visible account. Keep private dashboards and personal records out of public assets. The existing Pages exclusions for legacy images are in `_config.yml`.
+3. Run `node scripts/build-portfolio.cjs` and include the regenerated homepage, project pages, and Markdown index with source changes. Pages serves the checked-in HTML.
+4. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`. Check desktop and mobile, original-size image links, featured navigation, the public filter, combined search and reset, and direct project links. Check the layout with scripts disabled. Refresh the homepage share image if the opening view changes.
 
-## Visual sources
+## Image sources
 
-- Couples Alarm: [public product landing page](https://couplesalarm.com/), captured 2026-11-25 at 03:45 UTC. The landing page links to Brian’s [App Store listing](https://apps.apple.com/us/app/couples-alarm/id6792771975).
-- Forever Paws: [public home](https://foreverpaws.love/) and [Bailey’s public memorial](https://foreverpaws.love/bailey-0s6r38), screenshots captured 2026-11-25.
-- FluGlobe: [public demo](https://fluglobe.vercel.app/), captured 2026-11-25; the interface displays sample data.
-- ClawdMarks: [public field-report directory](https://www.clawdmarks.com/), captured 2026-11-25 at 03:12 UTC. The image is the anonymous directory, not an admin panel.
-- Aerospace Orbital Command: [public visualization demo](https://isstracker-nine.vercel.app/), captured 2026-11-25 at 03:08 UTC. Cropped to the map and telemetry, without the third-party camera embed.
-- Guarded Environment Refresh, Vibe Coding Journey, Neo4j Natural Language UI, and MySQL Natural Language Query System: labeled concept or architecture illustrations, not product interfaces. The two query projects have distinct artwork.
-- Other images explicitly identified as archive visuals come from the original public portfolio. The diagram in the masthead is an original illustrative software stack. The layer assembly and signal run only once. Case-study entrances do not hide content before activation. A slow telemetry signal repeats only when the hero is visible and the tab is active. Visitors can pause it with the labeled control, which remembers their choice on the device. Both page and embedded SVG motion are disabled when the visitor prefers reduced motion.
+The following public interfaces were captured on December 12, 2026. The screenshots are stored locally as WebP files.
 
-Every project has one deliberately selected visual. The supplemental original vector art in `static/portfolio/editorial/` is editorial illustration, not project UI. The Pages deployment excludes legacy unlinked screenshots listed in `_config.yml`; this does not change the repository or its Git history.
+- [FluGlobe](https://fluglobe.vercel.app/) shows the atlas, route panel, timeline and sample data.
+- [ClawdMarks](https://www.clawdmarks.com/) shows the public directory after the welcome screen.
+- [Couples Alarm](https://couplesalarm.com/) supplies the secondary landing-page capture. The main image groups Brian’s existing App Store artwork for setup, the listening check, and scheduling (English panels 02, 03 and 05).
+- [Vibe Coding Journey](https://vibe-journey-xi.vercel.app/) shows the course introduction.
+- [Interactive Résumé](https://brianresume.vercel.app/?table=skills) shows the Skills table and relationships.
+- [ResumeDB](https://resumedb.vercel.app/) shows the simulated SQL editor and skills matrix results.
+- [Vanessa Markowitz](https://www.vanessamarkowitz.com/) shows the performance and booking homepage.
+- [Aerospace Orbital Command](https://isstracker-nine.vercel.app/) shows the loaded map and telemetry, cropped above the third-party camera embed.
+
+[Bailey’s memorial](https://foreverpaws.love/bailey-0s6r38) and the [Forever Paws homepage](https://foreverpaws.love/) retain the public captures from November 25, 2026.
+
+Guarded Environment Refresh, Neo4j Natural Language UI and MySQL Natural Language Query System retain the original concept artwork. Poster Presenter AI Bot uses an OpenAI ImageGen concept illustration. No suitable product screen was found for those four projects. The original illustration prompts are recorded in [illustrations.md](scripts/illustrations.md).
+
+### Additional reviewed screenshots · December 12, 2026
+
+The image catalog and outbound links have separate review criteria. The following 15 entries have screenshots and retain their existing project discussion links. Their underlying applications are not linked from this portfolio.
+
+- Public website captures show the AI prototyping guide, technical assessment introduction, DMBMarko player, Patch Blog index and Prompt Library starter collection.
+- Public prototype captures show the Compliance Tracker seeded requester queue, HRSA demonstration landing page and D-TAIP scenario selector. The HRSA workspace reported data unavailable during review. The capture shows only the working introduction.
+- ResumeAI / CREW shows the matching results view from the October 22 candidate review build with documented synthetic applicants. Mission Control shows a local build with sample health data, cropped before the inventory table. Neither screenshot reports real outcomes.
+- Agent Skills Library shows a local static catalog. The iDPCC dashboard shows the local fixture view. ImmPort Intervention/Cohort Export shows the local sign-in page only.
+- Brian Wiki shows the archived locked screen. The ImmPort log uses an archived detail of the retry controls with the study, run and operator headers excluded. The original legacy files remain excluded from Pages.

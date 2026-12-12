@@ -32,6 +32,9 @@ const couple = {
   demoUrl: "",
 };
 const allowed = new Set(content.publicIds);
+// Permission to show a specific reviewed image is independent of permission
+// to link out. Do not let a gallery or legacy file inherit the exception.
+const reviewedScreens = require("./reviewed-screens.cjs");
 const illustrationTypes = new Set([
   "Architecture illustration",
   "Concept illustration",
@@ -44,10 +47,16 @@ const screenshotTypes = new Set([
   "Public screenshot",
   "Demo screenshot",
 ]);
-function checkVisual(visual, project, publicProject) {
+function checkVisual(visual, project, id) {
+  const reviewed = reviewedScreens[id];
+  const approvedScreen =
+    allowed.has(id) ||
+    (reviewed?.src === visual.src &&
+      reviewed?.type === visual.type &&
+      visual.src.startsWith("static/portfolio/screens/"));
   if (
     !illustrationTypes.has(visual.type) &&
-    (!publicProject || !screenshotTypes.has(visual.type))
+    (!approvedScreen || !screenshotTypes.has(visual.type))
   ) {
     throw Error("Invalid visual or private screenshot: " + project);
   }
@@ -61,15 +70,13 @@ function checkVisual(visual, project, publicProject) {
   ) {
     throw Error("Missing or unsafe media path: " + project + " " + visual.src);
   }
-  if (visual.width != null || visual.height != null) {
-    if (
-      !Number.isInteger(visual.width) ||
-      !Number.isInteger(visual.height) ||
-      visual.width < 1 ||
-      visual.height < 1
-    )
-      throw Error("Invalid media dimensions: " + project);
-  }
+  if (
+    !Number.isInteger(visual.width) ||
+    !Number.isInteger(visual.height) ||
+    visual.width < 1 ||
+    visual.height < 1
+  )
+    throw Error("Invalid media dimensions: " + project);
 }
 const paws = {
   id: 28,
@@ -90,9 +97,10 @@ const all = [...rawProjects, couple, paws]
     const url = pub ? c.url || p.demoUrl || p.codeUrl || "" : "";
     const x = {
       ...p,
+      systemId: c.systemId || p.systemId,
       name: c.name || p.title,
       slug: c.slug || slug(p.title),
-      discipline: c.discipline || content.categories[p.systemId],
+      discipline: c.discipline || content.categories[c.systemId || p.systemId],
       role: c.role || null,
       brief: c.brief || p.summary,
       contribution: c.contribution || p.architecture,
@@ -125,13 +133,19 @@ const all = [...rawProjects, couple, paws]
               : "Source"),
       visual: m || null,
       gallery: c.gallery || [],
-      subtitle: c.subtitle || content.categories[p.systemId],
-      shortTitle: c.shortTitle || c.name || p.title,
     };
     if (!x.visual)
       throw Error("Homepage project needs an approved image: " + x.name);
+    if (reviewedScreens[p.id] && x.visual.src !== reviewedScreens[p.id].src) {
+      throw Error("Expected the reviewed screenshot for " + x.name);
+    }
+    if (pub && (!x.url || !screenshotTypes.has(x.visual.type))) {
+      throw Error(
+        "Public project needs a destination and a real screenshot: " + x.name,
+      );
+    }
     const visuals = [x.visual, ...x.gallery];
-    for (const visual of visuals) checkVisual(visual, x.name, pub);
+    for (const visual of visuals) checkVisual(visual, x.name, p.id);
     return x;
   })
   .sort((a, b) => content.order.indexOf(a.id) - content.order.indexOf(b.id));
@@ -140,7 +154,7 @@ const byId = Object.fromEntries(all.map((p) => [p.id, p])),
 const href = (p) => "work/" + p.slug + "/",
   two = (n) => String(n).padStart(2, "0");
 const urlBase = "https://brianmarkowitz.github.io/",
-  cssVersion = "20261125-portfolio4";
+  cssVersion = "20261212-showcase";
 const arrows = {
   right: '<span class="arrow" aria-hidden="true">→</span>',
   ext: '<span class="arrow" aria-hidden="true">↗</span>',
@@ -155,37 +169,88 @@ const motionBoot = `<script>try{if(localStorage.getItem("portfolio.motion")==="p
 const head = (title, description, prefix, page, image) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#12191b">${page === "" ? motionBoot : ""}<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${urlBase + page}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${urlBase + page}">${image ? `<meta property="og:image" content="${urlBase + esc(image)}">` : ""}<link rel="icon" href="${prefix}static/portfolio/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}styles.css?v=${cssVersion}"></head>`;
 const nav = (base) =>
-  `<a class="skip" tabindex="0" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="${base || "#top"}" aria-label="Brian Markowitz portfolio home"><img src="${base}static/portfolio/monogram.svg" alt="" width="36" height="36"><span>Brian Markowitz</span></a><nav aria-label="Main navigation"><a class="nav-link" href="${base}#work"><span class="nav-full">Case studies</span><span class="nav-short">Work</span></a><a class="nav-link" href="${base}#index"><span class="nav-full">Project index</span><span class="nav-short">Index</span></a>${link(base + "#about", "About", "nav-link", "")}<a class="contact-link" href="${mail}">Contact ${arrows.ext}</a></nav></div></header>`;
+  `<a class="skip" tabindex="0" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="${base || "#top"}" aria-label="Brian Markowitz portfolio home"><img src="${base}static/portfolio/monogram.svg" alt="" width="36" height="36"><span>Brian Markowitz</span></a><nav aria-label="Main navigation"><a class="nav-link" href="${base}#work"><span class="nav-full">Featured work</span><span class="nav-short">Work</span></a><a class="nav-link" href="${base}#index"><span class="nav-full">All projects</span><span class="nav-short">Index</span></a>${link(base + "#about", "About", "nav-link", "")}<a class="contact-link" href="${mail}">Contact ${arrows.ext}</a></nav></div></header>`;
 const footer = (base) =>
   `<footer class="site-foot"><div class="wrap foot-inner"><span>Brian Markowitz <b>/</b> Engineering portfolio</span>${link("#top", "Back to top", "foot-link", "")}</div></footer>`;
 const label = (n, s) =>
   `<p class="kicker"><span>${n}</span><i aria-hidden="true"></i>${s}</p>`;
 const tags = (xs) =>
   `<ul class="tags" aria-label="Technologies and methods">${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-const img = (p, base, large = false) => {
-  const m = p.visual;
-  if (!m) return "";
-  return `<figure class="plate plate-${p.id} ${esc(m.fit || "")}" data-media-kind="${esc(m.type)}"><div class="plate-content"><img src="${base + esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async"${m.width && m.height ? ` width="${m.width}" height="${m.height}"` : ""}></div><figcaption><span>${esc(m.type)}</span>${m.caption ? `<span>${esc(m.caption)}</span>` : ""}${large ? `<a class="full-image" href="${base + esc(m.src)}">View full image ↗</a>` : ""}</figcaption></figure>`;
-};
-const projectButton = (p) =>
-  link(href(p), "Read case study", "read-link", "right");
-const featuredCard = (p, i) =>
-  `<article class="case ${i === 0 ? "lead-case" : "small-case"} case-${p.id}"><div class="case-art">${img(p, "") || `<div class="empty-art">${esc(p.subtitle)}</div>`}</div><div class="case-info"><div class="case-meta"><span>CASE ${two(i + 1)}</span><i></i>${esc(p.discipline)}</div><h3><a href="${href(p)}">${esc(p.name)}</a></h3><p>${esc(p.brief)}</p>${tags(p.tech.slice(0, 3))}${projectButton(p)}</div></article>`;
+const picture = (m, base, priority = false) =>
+  `<img src="${base + esc(m.src)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const img = (m, base, priority = false) =>
+  `<figure class="plate"><a class="plate-content" href="${base + esc(m.src)}">${picture(m, base, priority)}<span>View full image ${arrows.ext}</span></a><figcaption><strong>${esc(m.type)}</strong> ${esc(m.caption)}</figcaption></figure>`;
+const showcases = featured
+  .map(
+    (p, i) =>
+      `<a href="${href(p)}" class="showcase" aria-label="Read the ${esc(p.name)} case study" ${i ? "hidden" : ""}>
+     ${picture(p.visual, "", i === 0)}
+     <span class="showcase-caption"><span>${two(i + 1)} / ${two(featured.length)}</span> ${esc(p.name)} ${arrows.right}</span>
+   </a>`,
+  )
+  .join("");
 // Keep the board inline so reduced-motion follows the page, even in browsers
 // that handle the preference differently inside an image document.
 const board = fs
   .readFileSync(path.join(root, "static/portfolio/software-stack.svg"), "utf8")
   .trim();
-const intro = `<section class="hero"><div class="wrap hero-inner"><div class="hero-type"><p class="hero-label"><i aria-hidden="true"></i> Software engineering portfolio</p><h1>Brian<br>Markowitz<span>.</span></h1><p class="hero-role">Software developer <span>&amp;</span> data architect.</p><p class="hero-blurb">I build software that puts data to work. Explore a searchable developer catalog, an interactive globe for exploring sample data, and an iPhone app I shipped.</p><div class="hero-actions">${link("#work", "Explore case studies", "action", "down")}${link("#index", "Browse project index", "hero-text-link", "right")}</div></div><figure class="system-figure">${board}<figcaption><span class="board-caption"><span>Fig. 01</span><i aria-hidden="true"></i> Anatomy of a software system</span><button id="motion-control" class="motion-control" type="button" aria-controls="portfolio-board"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button></figcaption></figure></div><div class="focus-band"><div class="wrap band-inner"><span class="band-id">Practice areas</span><span><b>01</b> Product development</span><span><b>02</b> Data systems</span><span><b>03</b> Applied AI</span></div></div></section>`;
-const work = `<section class="section selected wrap" id="work" aria-labelledby="work-title">${label("01", "Selected work")}<div class="section-heading"><h2 id="work-title">Case studies<span>.</span></h2><p>Three public projects that show how I design search, present complex data, and ship a product.</p></div><div class="cases">${featured.map(featuredCard).join("")}</div></section>`;
-const filters = ["all", ...Object.keys(content.categories)]
+const diagram = `<figure class="system-figure">${board}<figcaption><span class="board-caption">Anatomy of a software system</span><button id="motion-control" class="motion-control" type="button" aria-controls="portfolio-board"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button></figcaption></figure>`;
+const intro = `<section class="hero"><div class="wrap hero-inner">
+  <div class="hero-type">
+    <p class="hero-label"><i aria-hidden="true"></i>Engineering portfolio</p>
+    <h1>Brian<br>Markowitz<span>.</span></h1>
+    <p class="hero-role">Principal data architect <span>&amp;</span> software developer</p>
+    <p class="hero-blurb">I build data systems for scientific research and software for everyday life, from an interactive atlas to an alarm for two.</p>
+    <div class="hero-actions">${link("#index", "Explore all " + all.length + " projects", "action", "down")}${link(byId[16].url || href(byId[16]), "Interactive résumé", "hero-text-link")}</div>
+  </div>
+  <section id="work" class="featured" aria-label="Featured case studies">
+    <div aria-live="polite" aria-atomic="true">${showcases}</div>
+    <div class="stepper" hidden>
+      <button type="button" aria-label="Previous case study">←</button>
+      <button type="button" aria-label="Next case study">→</button>
+    </div>
+    <noscript>${featured
+      .slice(1)
+      .map((p) => link(href(p), p.name, "hero-text-link", "right"))
+      .join("")}</noscript>
+  </section>
+</div></section>`;
+const filters = ["all", "public", ...Object.keys(content.categories)]
   .map(
     (key, i) =>
-      `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${i === 0 ? "All disciplines" : esc(content.categories[key])}</button>`,
+      `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${i === 0 ? "All" : key === "public" ? "Public projects" : esc(content.categories[key])}</button>`,
   )
   .join("");
-const index = `<section class="index-section section" id="index" aria-labelledby="index-title"><div class="wrap">${label("02", "Project archive")}<div class="section-heading"><h2 id="index-title">Project index<span>.</span></h2><p>Browse the full collection. Each project has an image and a short account of what I built.</p></div><div id="controls" hidden><div class="index-tools"><div role="group" aria-label="Filter by discipline" class="filters">${filters}</div><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="1.7"/></svg><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"></label></div></div><div class="index-meta"><span id="count" role="status">${all.length} projects</span><span>Full collection</span></div><ol class="index-list" id="index-list">${all.map((p, i) => `<li class="index-card" data-group="${esc(p.systemId)}" data-search="${esc([p.title, p.name, p.brief, p.contribution, p.tech.join(" "), p.tags.join(" ")].join(" ").toLowerCase())}"><a class="index-card-link" href="${href(p)}" aria-labelledby="project-${p.id}"><div class="index-card-art">${img(p, "")}</div><div class="index-card-copy"><div class="index-card-meta"><span class="index-num" aria-hidden="true">${two(i + 1)}</span><span class="index-discipline">${esc(content.categories[p.systemId])}</span></div><h3 id="project-${p.id}">${esc(p.name)}<span class="index-arrow" aria-hidden="true">↗</span></h3><p>${esc(p.brief)}</p></div></a></li>`).join("")}</ol><div class="index-empty" id="index-empty" hidden><h3>No matching projects</h3><p>Try another term or clear the filters.</p><button id="reset" class="plain-button">Clear filters</button></div></div></section>`;
-const about = `<section class="about section" id="about" aria-labelledby="about-title"><div class="wrap about-grid"><div>${label("03", "About & contact")}<h2 id="about-title">Behind<br>the work<span>.</span></h2></div><div class="about-copy"><p class="standfirst">I’m Brian, a software developer and principal data architect.</p><p>My work moves between two questions: how should the data fit together, and what does someone need to do with it? That’s the thread connecting the pipelines, search tools and apps in this portfolio.</p><div class="contacts">${link(mail, "Email Brian", "action", "right")}${link(linkedin, "LinkedIn", "hero-text-link")}${link(github, "GitHub", "hero-text-link")}</div></div></div></section>`;
+function mediaLabel(p) {
+  if (p.url) return "Public project";
+  if (illustrationTypes.has(p.visual.type)) return "Illustration";
+  return p.visual.type;
+}
+const cards = all
+  .map(
+    (p) => `
+  <li class="index-card" data-group="${esc(p.systemId)}" data-public="${Boolean(p.url)}" data-search="${esc([p.title, p.name, p.discipline, content.categories[p.systemId], p.brief, p.contribution, p.tech.join(" "), p.tags.join(" ")].join(" ").toLowerCase())}">
+    <a class="index-card-link" href="${href(p)}" aria-labelledby="project-${p.id}">
+      <div class="index-card-art plate-${p.id}${screenshotTypes.has(p.visual.type) ? " screenshot" : ""}">${picture(p.visual, "")}</div>
+      <div class="index-card-copy">
+        <div class="index-card-meta"><span>${esc(p.discipline)}</span><span>${esc(mediaLabel(p))}</span></div>
+        <h3 id="project-${p.id}">${esc(p.name)}${arrows.right}</h3>
+        <p>${esc(p.brief)}</p>
+      </div>
+    </a>
+  </li>`,
+  )
+  .join("");
+const index = `<section class="index-section section" id="index" aria-labelledby="index-title"><div class="wrap">
+  <div class="section-heading"><h2 id="index-title">Projects<span>.</span></h2><span id="count" role="status">${all.length} projects</span></div>
+  <div id="controls" hidden><div class="index-tools">
+    <div role="group" aria-label="Filter projects" class="filters">${filters}</div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="1.7"/></svg><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"></label>
+  </div></div>
+  <ol class="index-list" id="index-list">${cards}</ol>
+  <div class="index-empty" id="index-empty" hidden><h3>No matching projects</h3><p>Try another term or clear the filters.</p><button id="reset" class="plain-button">Clear filters</button></div>
+</div></section>`;
+const about = `<section class="about section" id="about" aria-labelledby="about-title"><div class="wrap about-grid"><div class="about-copy"><h2 id="about-title">About me<span>.</span></h2><p>I work on both sides of the screen. In research software, I design how records move through a system and how an operator can spot and recover from a failed run. In my own apps, I get to follow a problem all the way from the first idea to the App Store.</p><div class="contacts">${link(mail, "Email Brian", "action", "right")}${link(linkedin, "LinkedIn", "hero-text-link")}${link(github, "GitHub", "hero-text-link")}</div></div>${diagram}</div></section>`;
 fs.writeFileSync(
   path.join(root, "index.html"),
   head(
@@ -193,9 +258,9 @@ fs.writeFileSync(
     "Engineering portfolio of Brian Markowitz. Explore case studies in iOS development, data architecture, and web applications, plus an index of selected projects.",
     "",
     "",
-    "static/portfolio/portfolio-share.png",
+    "static/portfolio/portfolio-showcase.png",
   ) +
-    `<body id="top">${nav("")}<main id="main">${intro}${work}${index}${about}</main>${footer("")}<script defer src="portfolio.js?v=${cssVersion}"></script></body></html>\n`,
+    `<body id="top">${nav("")}<main id="main">${intro}${index}${about}</main>${footer("")}<script defer src="portfolio.js?v=${cssVersion}"></script></body></html>\n`,
 );
 for (const p of all) {
   const base = "../../",
@@ -209,17 +274,37 @@ for (const p of all) {
           "action",
           "right",
         );
-  const meta = [
-    ["Discipline", p.discipline],
-    ...(p.role ? [["My role", p.role]] : []),
-    ["Access", p.access],
-  ];
+  const meta = [...(p.role ? [["My role", p.role]] : []), ["Access", p.access]];
   const notes = (n, title, text) =>
     `<section class="note"><div>${label(n, title)}</div><p>${esc(text)}</p></section>`;
-  const gallery = (p.gallery || [])
-    .map((m, i) => img({ ...p, visual: m }, base, true))
-    .join("");
-  const details = `<main id="main"><section class="detail-hero"><div class="wrap"><a class="back" href="../../#${ix < 0 ? "index" : "work"}">← ${ix < 0 ? "Project index" : "Case studies"}</a>${label(ix < 0 ? "Project" : "Case " + two(ix + 1), esc(p.discipline))}<h1>${esc(p.name)}<span>.</span></h1><p class="detail-deck">${esc(p.brief)}</p><div class="detail-meta">${meta.map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("")}</div></div></section><div class="wrap article-grid"><div class="article-body">${img(p, base, true)}${notes("01", "What I built", p.contribution)}${notes("02", "What it enables", p.outcome)}<section class="note tech-note">${label("03", "Tools & methods")}${tags(p.tech)}</section>${gallery}</div><aside class="article-aside"><span class="aside-label">Project links</span>${primary}${p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "inline-link") : ""}<p>${p.url ? "This project has a public link." : "This entry describes the work. The underlying system is not linked publicly."}</p>${link("../../#index", "Full project index", "inline-link", "right")}</aside></div>${next ? `<section class="next-case"><div class="wrap"><p>Next case study</p>${link("../../" + href(next), next.name, "next-link", "right")}</div></section>` : ""}</main>`;
+  const gallery = p.gallery.map((m) => img(m, base)).join("");
+  const details = `<main id="main">
+    <section class="detail-hero"><div class="wrap">
+      <a class="back" href="../../#index">← All projects</a>
+      <div class="detail-grid">
+        <div>
+          ${label(ix < 0 ? "Project" : "Case " + two(ix + 1), esc(p.discipline))}
+          <h1>${esc(p.name)}<span>.</span></h1>
+          <p class="detail-deck">${esc(p.brief)}</p>
+          <div class="contacts">${primary}${p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
+        </div>
+        ${img(p.visual, base, true)}
+      </div>
+    </div></section>
+    <div class="wrap article-grid">
+      <div class="article-body">
+        ${notes("01", "What I built", p.contribution)}
+        ${notes("02", "What it enables", p.outcome)}
+        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>
+        ${gallery}
+      </div>
+      <aside class="detail-meta">
+        ${meta.map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("")}
+        ${link("../../#index", "All projects", "inline-link", "right")}
+      </aside>
+    </div>
+    ${next ? `<section class="next-case"><div class="wrap"><p>Next case study</p>${link("../../" + href(next), next.name, "next-link", "right")}</div></section>` : ""}
+  </main>`.replace(/^[ \t]+$/gm, "");
   const dir = path.join(root, href(p));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(

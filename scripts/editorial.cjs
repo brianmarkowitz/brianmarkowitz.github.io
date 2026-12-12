@@ -1,10 +1,9 @@
 // Verified copy, deliberate public-link allowlist, media attribution, and editorial ordering.
 module.exports = {
-  featured: [11, 18, 27],
-  // Public proofs first, then management and systems work. Internal refresh is last.
+  featured: [18, 27, 11],
   order: [
-    11, 18, 27, 28, 9, 4, 5, 2, 23, 21, 8, 22, 7, 17, 3, 19, 10, 12, 24, 20, 25,
-    6, 26, 15, 13, 14, 16, 1,
+    28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
+    25, 6, 21, 26, 2, 5, 15, 1,
   ],
   publicIds: [9, 10, 11, 13, 16, 17, 18, 27, 28],
   categories: {
@@ -18,7 +17,6 @@ module.exports = {
       name: "Guarded Environment Refresh",
       slug: "environment-refresh",
       discipline: "Data architecture",
-      subtitle: "Repeatable environments",
       brief:
         "A repeatable workflow for rebuilding staging and development from production-safe snapshots, with a scrubbing step before reuse.",
       role: "Data architecture & automation",
@@ -71,13 +69,15 @@ module.exports = {
     },
     7: {
       brief:
-        "A document pipeline for extracting résumé details and comparing them with proposal criteria.",
+        "A résumé parser and matching workspace that shows reviewers the evidence behind each applicant’s match.",
       contribution:
         "I built the normalization step between parsing a résumé and comparing it with the specified criteria.",
       outcome:
         "Reviewers can compare structured candidate details rather than reformatting each document.",
+      name: "ResumeAI / CREW",
     },
     8: {
+      name: "Technical Skills Assessment",
       brief:
         "A scenario-based assessment for data modeling, pipeline design and troubleshooting.",
       contribution:
@@ -87,27 +87,28 @@ module.exports = {
     },
     9: {
       brief:
-        "A browser interface that combines orbital position, telemetry and map overlays.",
+        "Track the International Space Station on a world map with its altitude, speed and orbital path in view.",
       contribution:
         "I mapped position and telemetry into a single tracking interface.",
       outcome:
         "Readers can relate an object’s reported state to its position on the map.",
+      linkLabel: "Open the tracker",
     },
     10: {
       brief:
-        "A guided learning experience for experimenting with AI-assisted coding.",
+        "Ten interactive lessons take first-time builders from an idea to a deployed app with AI.",
       contribution:
         "I arranged the material into a sequence of lessons and interactive checkpoints.",
       outcome:
         "Learners can follow concepts in order and pause to practice between stages.",
+      linkLabel: "Explore the lessons",
     },
     11: {
       name: "ClawdMarks",
       slug: "clawdmarks",
       discipline: "Web development",
-      subtitle: "A directory for agent field reports",
       brief:
-        "Agents and developers can look up field reports from other agents before trying an API or tool.",
+        "A searchable directory of field reports from AI agents about the tools and APIs they use.",
       role: "Co-developer",
       contribution:
         "I co-built a searchable catalog where AI agents can check other agents’ field reports before using an API or tool, then contribute what they found.",
@@ -127,13 +128,16 @@ module.exports = {
     },
     13: {
       brief:
-        "A responsive personal website built around clear, readable storytelling.",
+        "A comedian’s website brings together performance clips, upcoming shows and booking inquiries.",
       contribution:
-        "I organized the site content and designed how it adapts to different screen sizes.",
+        "I built a responsive site that puts Vanessa’s stage work first and gives visitors separate paths to watch a set or book a show.",
       outcome:
-        "Readers can navigate a coherent narrative on desktop or mobile.",
+        "Audiences can find performances, while event organizers can go straight to booking.",
+      name: "Vanessa Markowitz",
+      linkLabel: "Visit Vanessa’s site",
     },
     14: {
+      name: "DMBMarko Album Player",
       brief:
         "An interactive album with sequenced tracks, lyrics and visual transitions.",
       contribution:
@@ -150,28 +154,37 @@ module.exports = {
     },
     16: {
       brief:
-        "A responsive web résumé that presents career experience in a browsable format.",
+        "Explore my career as a database diagram. Select a table to see the projects, skills and experience behind it.",
       contribution:
-        "I organized the career material and built the responsive presentation.",
+        "I modeled my résumé as related tables and built two ways to read it, an interactive schema and a narrative view.",
       outcome:
-        "A reader can browse a professional profile without opening a separate document.",
+        "A visitor can follow the relationships between records or switch to a conventional résumé.",
+      name: "Interactive Résumé",
+      tech: ["React", "TypeScript", "React Flow", "Vite"],
+      linkLabel: "Explore my résumé",
     },
     17: {
+      systemId: "core-data",
       brief:
-        "A searchable database and interface for organizing résumé profiles.",
+        "A SQL workbench for exploring my résumé through saved queries and a results grid.",
       contribution:
-        "I connected profile storage and retrieval to a searchable interface.",
+        "I built a browser-based SQL editor, schema browser and results panel backed by a local dataset. A simulated query engine handles the supported queries.",
       outcome:
-        "A reviewer can find an existing professional profile instead of browsing a folder of documents.",
+        "Visitors can run a saved query to compare skills or follow my work history without setting up a database.",
+      tech: ["Next.js", "TypeScript", "Monaco Editor", "Simulated SQL"],
+      linkLabel: "Open the workbench",
     },
     18: {
       brief:
-        "A browser demo that puts sample avian influenza records alongside migration routes on an interactive globe.",
+        "Explore bird migration routes and sample avian influenza reports together on a 3D globe.",
       contribution:
         "I combined a globe, migration-route overlays, filters, and a playable timeline in one browser demo.",
       outcome:
         "Readers can explore records by place and time alongside migration routes.",
       linkLabel: "Open the globe",
+      name: "FluGlobe",
+      discipline: "Data visualization",
+      access: "Public demo · sample data",
     },
     19: {
       brief: "A local-first library for saving, searching and reusing prompts.",
@@ -240,9 +253,8 @@ module.exports = {
       name: "Couples Alarm",
       slug: "couples-alarm",
       discipline: "iOS development",
-      subtitle: "An alarm made for two",
       brief:
-        "I built and shipped an iPhone app for partners on different wake-up schedules. A short listening check helps them choose a tone before they schedule an alarm.",
+        "An iPhone alarm for partners with different schedules. A listening check helps them find a tone only one person hears.",
       role: "iOS app developer",
       contribution:
         "I paired a listening check and bedside confirmation with AlarmKit scheduling for one-time or weekly alarms. If no tested tone fits, setup stops rather than guessing.",
@@ -254,6 +266,16 @@ module.exports = {
       linkLabel: "Visit Couples Alarm",
       secondaryUrl: "https://apps.apple.com/us/app/couples-alarm/id6792771975",
       secondaryLabel: "View on the App Store",
+      gallery: [
+        {
+          type: "Public screenshot",
+          src: "static/portfolio/couples-alarm-site.webp",
+          width: 1760,
+          height: 1133,
+          caption: "Product landing page",
+          alt: "Couples Alarm website with an interactive listening check, a video and download links.",
+        },
+      ],
     },
     28: {
       name: "Forever Paws",
@@ -309,50 +331,67 @@ module.exports = {
     },
     9: {
       type: "Public screenshot",
-      src: "static/portfolio/aerospace-orbital-command-map.webp",
-      width: 1280,
-      height: 567,
-      caption: "Map detail · Nov 25, 2026",
+      src: "static/portfolio/orbital-telemetry.webp",
+      width: 1760,
+      height: 887,
+      caption: "Map and telemetry · Dec 12, 2026",
       alt: "Aerospace Orbital Command map shows orbital paths alongside telemetry for altitude, speed and radar footprint.",
     },
     10: {
-      type: "Concept illustration",
-      src: "static/portfolio/vibe-coding-journey.webp",
-      width: 1536,
-      height: 1024,
-      caption: "Learning milestones",
-      alt: "A glowing route on a folded map connects a lightbulb, a prototype cube and a sprouting seed.",
+      type: "Product screenshot",
+      src: "static/portfolio/vibe-journey.webp",
+      width: 1760,
+      height: 1176,
+      caption: "Course introduction",
+      alt: "Vibe Coding Journey’s starting screen with a ten-lesson roadmap and progress tracking.",
     },
     11: {
-      type: "Public screenshot",
-      src: "static/portfolio/clawdmarks-public-directory.webp",
-      width: 1280,
-      height: 889,
-      caption: "Public directory · Nov 25, 2026",
-      alt: "ClawdMarks public directory with developer tools, category filters and recent agent field reports.",
+      type: "Product screenshot",
+      src: "static/portfolio/clawdmarks-reports.webp",
+      width: 1760,
+      height: 1128,
+      caption: "Field report directory",
+      alt: "ClawdMarks showing an agent field report, category filters, search and four tool reviews.",
     },
     13: {
-      type: "Archived screenshot",
-      src: "static/project_13_vanessa_markowitz.png",
-      width: 1365,
-      height: 768,
-      alt: "Public Vanessa Markowitz homepage showing a stage portrait and performance work.",
+      type: "Public screenshot",
+      src: "static/portfolio/vanessa-stage.webp",
+      width: 1760,
+      height: 1133,
+      caption: "Performance and booking",
+      alt: "Vanessa on stage beside links to book a show or watch a set.",
+    },
+    16: {
+      type: "Product screenshot",
+      src: "static/portfolio/resume-schema.webp",
+      width: 1760,
+      height: 1120,
+      caption: "Schema browser",
+      alt: "An interactive résumé diagram with the Skills table selected and example records shown beside it.",
+    },
+    17: {
+      type: "Demo screenshot",
+      src: "static/portfolio/resume-workbench.webp",
+      width: 1760,
+      height: 950,
+      caption: "Skills query and results",
+      alt: "ResumeDB’s schema tree, SQL editor and result rows showing skills, years and supporting experience.",
     },
     18: {
-      type: "Product screenshot",
-      src: "static/portfolio/fluglobe.webp",
-      caption: "Globe and timeline",
-      width: 1280,
-      height: 889,
-      alt: "FluGlobe shows an interactive globe, migration routes and sample avian influenza records.",
+      type: "Demo screenshot",
+      src: "static/portfolio/fluglobe-atlas.webp",
+      width: 1760,
+      height: 1235,
+      caption: "Sample data and migration routes",
+      alt: "FluGlobe’s interactive globe with route overlays, sample observations and a timeline.",
     },
     27: {
-      type: "Public screenshot",
-      src: "static/portfolio/couples-alarm-landing.webp",
-      caption: "Product landing page · Nov 25, 2026",
-      width: 1280,
-      height: 800,
-      alt: "Couples Alarm homepage with the headline “Your alarm doesn’t have to be theirs,” app-store badges, and two phone screens.",
+      type: "App Store screenshot",
+      src: "static/portfolio/couples-alarm-setup.webp",
+      width: 1710,
+      height: 1238,
+      caption: "Setup, listening check and scheduling",
+      alt: "Three iPhone screens show partners choosing who wakes first, testing a tone and setting an alarm.",
     },
     28: {
       type: "Product screenshot",
@@ -365,4 +404,8 @@ module.exports = {
   },
 };
 
-Object.assign(module.exports.media, require("./illustration-media.cjs"));
+Object.assign(
+  module.exports.media,
+  require("./illustration-media.cjs"),
+  require("./reviewed-screens.cjs"),
+);

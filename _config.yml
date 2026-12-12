@@ -1,5 +1,7 @@
 # Keep vetted site imagery separate from unlinked legacy captures. Git history is unchanged.
 exclude:
+  - "HANDOFF.md"
+  - "scripts/illustrations.md"
   - "Gemfile"
   - "Gemfile.lock"
   - "node_modules"
