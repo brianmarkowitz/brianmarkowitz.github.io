@@ -2,10 +2,10 @@
 module.exports = {
   featured: [18, 27, 11],
   order: [
-    28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
+    29, 28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
     25, 6, 21, 26, 2, 5, 15, 1,
   ],
-  publicIds: [9, 10, 11, 13, 16, 17, 18, 27, 28],
+  publicIds: [9, 10, 11, 13, 16, 17, 18, 27, 28, 29],
   categories: {
     "core-data": "Data systems",
     "intelligent-products": "AI & tools",
@@ -303,6 +303,14 @@ module.exports = {
         },
       ],
     },
+    29: {
+      discipline: "macOS development",
+      role: "macOS developer",
+      access: "Open source · Preview",
+      linkLabel: "View source on GitHub",
+      secondaryUrl: "https://github.com/gameofbitcoins/codex-usage-menubar",
+      secondaryLabel: "Original project",
+    },
   },
   media: {
     1: {
@@ -400,6 +408,14 @@ module.exports = {
       width: 1280,
       height: 889,
       alt: "Bailey’s public Forever Paws memorial, with her portrait and theme controls.",
+    },
+    29: {
+      type: "Demo screenshot",
+      src: "static/portfolio/weekly-for-codex.png",
+      width: 512,
+      height: 486,
+      caption: "Two example workspaces with different weekly reset times.",
+      alt: "The Mac menu shows 74% remaining for Personal and 41% for Northwind, with resets on Monday and Thursday.",
     },
   },
 };

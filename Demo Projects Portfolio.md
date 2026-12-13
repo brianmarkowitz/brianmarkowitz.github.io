@@ -2,6 +2,7 @@
 
 Public portfolio overviews; a project being listed here does not grant access to the underlying system.
 
+- [Weekly for Codex](work/weekly-for-codex/) · macOS development · Check weekly Codex limits and reset times for each ChatGPT workspace from the Mac menu bar.
 - [Forever Paws](work/forever-paws/) · Product development · A guided memorial builder that turns a pet’s photos and memories into a shareable page.
 - [Interactive Résumé](work/brian-resume/) · Interfaces · Explore my career as a database diagram. Select a table to see the projects, skills and experience behind it.
 - [Aerospace Orbital Command](work/aerospace-orbital-command/) · Interfaces · Track the International Space Station on a world map with its altitude, speed and orbital path in view.

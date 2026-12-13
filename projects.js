@@ -444,6 +444,23 @@
     codeUrl: '',
     image: 'static/project_26_brian_wiki_lcars.png',
     galleryLabels: ['LCARS Mode', 'Work Mode', 'LCARS Mode', 'Work Mode']
+  },
+  {
+    id: 29,
+    title: 'Weekly for Codex',
+    year: '2026',
+    status: 'Source preview',
+    systemId: 'intelligent-products',
+    systemLabel: 'AI & tools',
+    summary: 'Check weekly Codex limits and reset times for each ChatGPT workspace from the Mac menu bar.',
+    architecture: 'I wanted to see my personal and work limits side by side on a Mac running Ventura. I forked Codex Usage Menu Bar, added a workspace picker and made the app verify the workspace ID on each usage reading.',
+    impact: 'One ChatGPT login can have several workspaces with different limits. You can compare the percentage left in each one or keep just one in view without switching your active Codex CLI session.',
+    stack: 'Swift, AppKit, macOS Ventura, Codex CLI, JSON-RPC',
+    proof: 'Public source preview on GitHub.',
+    tags: ['Open source', 'Developer tools', 'macOS 13', 'Menu bar', 'Usage monitor'],
+    demoUrl: '',
+    codeUrl: 'https://github.com/brianmarkowitz/weekly-for-codex/tree/prepare/weekly-for-codex',
+    image: 'static/portfolio/weekly-for-codex.png'
   }
 ];
 

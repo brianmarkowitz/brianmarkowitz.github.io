@@ -509,6 +509,22 @@ h2 {
 .plate-28 {
   background: #f7eedf;
 }
+.plate-29,
+.plate-content[href$="/weekly-for-codex.png"] {
+  background: linear-gradient(135deg, #112b51, #155889 54%, #11a69e);
+}
+.plate-29 img,
+.plate-content[href$="/weekly-for-codex.png"] img {
+  filter: drop-shadow(0 6px 10px #00142f52);
+}
+.plate-29 img {
+  padding: 5% 0;
+}
+.plate-content[href$="/weekly-for-codex.png"] img {
+  width: min(72%, 310px);
+  margin: 0 auto;
+  padding: 6% 0;
+}
 .index-card-meta {
   display: flex;
   gap: 8px;

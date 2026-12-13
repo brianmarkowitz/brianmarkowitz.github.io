@@ -1,6 +1,6 @@
 # Brian Markowitz · Engineering portfolio
 
-A static GitHub Pages site with three featured case studies, a searchable gallery, and 28 shareable project pages. The featured work changes only when a visitor selects an arrow. Without JavaScript all three links and all 28 cards remain available. The animated architecture diagram in About respects reduced motion and has a persistent pause control.
+A static GitHub Pages site with three featured case studies, a searchable gallery, and 29 shareable project pages. The featured work changes only when a visitor selects an arrow. Without JavaScript all three links and all 29 cards remain available. The animated architecture diagram in About respects reduced motion and has a persistent pause control.
 
 ## Updating the site
 
@@ -10,6 +10,8 @@ A static GitHub Pages site with three featured case studies, a searchable galler
 4. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`. Check desktop and mobile, original-size image links, featured navigation, the public filter, combined search and reset, and direct project links. Check the layout with scripts disabled. Refresh the homepage share image if the opening view changes.
 
 ## Image sources
+
+[Weekly for Codex](https://github.com/brianmarkowitz/weekly-for-codex/tree/prepare/weekly-for-codex) uses a native Ventura menu screenshot from the project's demo with fictional workspace readings. The original PNG is stored locally.
 
 The following public interfaces were captured on December 12, 2026. The screenshots are stored locally as WebP files.
 
