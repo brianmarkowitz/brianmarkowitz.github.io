@@ -309,7 +309,7 @@ module.exports = {
       access: "Open source · v0.1.0",
       linkLabel: "View on GitHub",
       sourceArchive: "static/downloads/weekly-for-codex-0.1.0-source.zip",
-      installNote: "Requires macOS 13 or later, Apple Command Line Tools and the Codex CLI. Unzip the source and run Install Weekly for Codex.command to build the app on your Mac.",
+      installNote: "Requires macOS 13 Ventura or later, Apple Command Line Tools and a compatible Codex CLI. I tested it on an Intel Mac running Ventura 13.7.8. Unzip the source and run Install Weekly for Codex.command to build the app on your Mac.",
       secondaryUrl: "https://github.com/gameofbitcoins/codex-usage-menubar",
       secondaryLabel: "Original project",
     },
