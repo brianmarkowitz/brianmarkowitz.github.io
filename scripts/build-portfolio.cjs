@@ -133,6 +133,7 @@ const all = [...rawProjects, couple, paws]
               : "Source"),
       visual: m || null,
       gallery: c.gallery || [],
+      appDownload: pub && /^https:\/\//i.test(c.appDownload || "") ? c.appDownload : "",
       sourceArchive: pub ? c.sourceArchive : null,
       installNote: c.installNote,
     };
@@ -276,8 +277,10 @@ for (const p of all) {
   const base = "../../",
     ix = featured.indexOf(p),
     next = ix < 0 ? null : featured[(ix + 1) % featured.length],
-    primary = p.sourceArchive
-      ? link(base + p.sourceArchive, "Download source ZIP", "action", "down") +
+    source = p.sourceArchive && base + p.sourceArchive,
+    download = p.appDownload || source,
+    primary = download
+      ? link(download, p.appDownload ? "Download for Mac" : "Download source ZIP", "action", "down") +
         link(p.url, p.linkLabel, "hero-text-link")
       : p.url
       ? link(p.url, p.linkLabel, "action")
@@ -287,6 +290,16 @@ for (const p of all) {
           "action",
           "right",
         );
+  const downloads = [];
+  if (p.appDownload)
+    downloads.push(link(p.appDownload + ".sha256", "App checksum (SHA-256)", "inline-link", "down"));
+  if (source) {
+    if (p.appDownload)
+      downloads.push(link(source, "Download source ZIP", "inline-link", "down"));
+    downloads.push(link(source + ".sha256", p.appDownload ? "Source checksum (SHA-256)" : "SHA-256 checksum", "inline-link", "down"));
+  }
+  if (download && p.secondaryUrl)
+    downloads.push(link(p.secondaryUrl, p.secondaryLabel));
   const meta = [...(p.role ? [["My role", p.role]] : []), ["Access", p.access]];
   const notes = (n, title, text) =>
     `<section class="note"><div>${label(n, title)}</div><p>${esc(text)}</p></section>`;
@@ -299,7 +312,7 @@ for (const p of all) {
           ${label(ix < 0 ? "Project" : "Case " + two(ix + 1), esc(p.discipline))}
           <h1>${esc(p.name)}<span>.</span></h1>
           <p class="detail-deck">${esc(p.brief)}</p>
-          <div class="contacts">${primary}${!p.sourceArchive && p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
+          <div class="contacts">${primary}${!download && p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
         </div>
         ${img(p.visual, base, true)}
       </div>
@@ -308,12 +321,12 @@ for (const p of all) {
       <div class="article-body">
         ${notes("01", "What I built", p.contribution)}
         ${notes("02", "What it enables", p.outcome)}
-        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>${p.sourceArchive ? notes("04", "Installation", p.installNote) : ""}
+        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>${download && p.installNote ? notes("04", "Installation", p.installNote) : ""}
         ${gallery}
       </div>
       <aside class="detail-meta">
         ${meta.map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("")}
-        ${p.sourceArchive ? link(base + p.sourceArchive + ".sha256", "SHA-256 checksum", "inline-link", "down") + (p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel) : "") : ""}${link("../../#index", "All projects", "inline-link", "right")}
+        ${downloads.join("")}${link("../../#index", "All projects", "inline-link", "right")}
       </aside>
     </div>
     ${next ? `<section class="next-case"><div class="wrap"><p>Next case study</p>${link("../../" + href(next), next.name, "next-link", "right")}</div></section>` : ""}
