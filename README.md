@@ -11,7 +11,7 @@ A static GitHub Pages site with three featured case studies, a searchable galler
 
 ## Image sources
 
-[Weekly for Codex](https://github.com/brianmarkowitz/weekly-for-codex/tree/prepare/weekly-for-codex) uses a native Ventura menu screenshot from the project's demo with fictional workspace readings. The original PNG is stored locally.
+[Weekly for Codex](https://github.com/brianmarkowitz/weekly-for-codex) uses a native Ventura menu screenshot from the project's demo with fictional workspace readings. The original PNG is stored locally.
 
 The following public interfaces were captured on December 12, 2026. The screenshots are stored locally as WebP files.
 

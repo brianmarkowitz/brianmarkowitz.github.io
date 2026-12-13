@@ -133,7 +133,17 @@ const all = [...rawProjects, couple, paws]
               : "Source"),
       visual: m || null,
       gallery: c.gallery || [],
+      sourceArchive: pub ? c.sourceArchive : null,
+      installNote: c.installNote,
     };
+    if (x.sourceArchive) {
+      if (!/^static\/downloads\/[a-z0-9.-]+\.zip$/.test(x.sourceArchive))
+        throw Error("Invalid download path for " + x.name);
+      const file = path.join(root, x.sourceArchive);
+      const digest = require("node:crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+      if (fs.readFileSync(file + ".sha256", "utf8").trim() !== digest + "  " + path.basename(file))
+        throw Error("Checksum mismatch for " + x.name);
+    }
     if (!x.visual)
       throw Error("Homepage project needs an approved image: " + x.name);
     if (reviewedScreens[p.id] && x.visual.src !== reviewedScreens[p.id].src) {
@@ -266,7 +276,10 @@ for (const p of all) {
   const base = "../../",
     ix = featured.indexOf(p),
     next = ix < 0 ? null : featured[(ix + 1) % featured.length],
-    primary = p.url
+    primary = p.sourceArchive
+      ? link(base + p.sourceArchive, "Download source ZIP", "action", "down") +
+        link(p.url, p.linkLabel, "hero-text-link")
+      : p.url
       ? link(p.url, p.linkLabel, "action")
       : link(
           mail + "?subject=" + encodeURIComponent("Portfolio: " + p.name),
@@ -286,7 +299,7 @@ for (const p of all) {
           ${label(ix < 0 ? "Project" : "Case " + two(ix + 1), esc(p.discipline))}
           <h1>${esc(p.name)}<span>.</span></h1>
           <p class="detail-deck">${esc(p.brief)}</p>
-          <div class="contacts">${primary}${p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
+          <div class="contacts">${primary}${!p.sourceArchive && p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
         </div>
         ${img(p.visual, base, true)}
       </div>
@@ -295,12 +308,12 @@ for (const p of all) {
       <div class="article-body">
         ${notes("01", "What I built", p.contribution)}
         ${notes("02", "What it enables", p.outcome)}
-        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>
+        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>${p.sourceArchive ? notes("04", "Installation", p.installNote) : ""}
         ${gallery}
       </div>
       <aside class="detail-meta">
         ${meta.map(([k, v]) => `<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("")}
-        ${link("../../#index", "All projects", "inline-link", "right")}
+        ${p.sourceArchive ? link(base + p.sourceArchive + ".sha256", "SHA-256 checksum", "inline-link", "down") + (p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel) : "") : ""}${link("../../#index", "All projects", "inline-link", "right")}
       </aside>
     </div>
     ${next ? `<section class="next-case"><div class="wrap"><p>Next case study</p>${link("../../" + href(next), next.name, "next-link", "right")}</div></section>` : ""}
