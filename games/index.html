@@ -3,16 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://www.vanessamarkowitz.com/games/">
-  <link rel="canonical" href="https://www.vanessamarkowitz.com/games/">
   <title>Games · Citybreak &amp; Good Hands</title>
+  <meta name="description" content="Race across the rooftops in Citybreak or help a little repair bot find his maker in Good Hands. Play either game in your browser.">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="canonical" href="https://brianmarkowitz.github.io/games/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brianmarkowitz.github.io/games/">
   <meta property="og:title" content="Play Citybreak &amp; Good Hands">
-  <meta property="og:url" content="https://www.vanessamarkowitz.com/games/">
-  <meta property="og:image" content="https://www.vanessamarkowitz.com/games/share.jpg">
+  <meta property="og:description" content="Tear down a skyline or piece together a mystery. Two games by bmarko and Entropy Studios, playable in your browser.">
+  <meta property="og:image" content="https://brianmarkowitz.github.io/games/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Citybreak’s ninja dives over the skyline beside the little repair bot from Good Hands riding a hand of light.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="gamepad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="games.css">
+  <script src="games.js" defer></script>
 </head>
 <body>
-  <p><a href="https://www.vanessamarkowitz.com/games/">Choose Citybreak or Good Hands</a></p>
+  <header>
+    <h1><img src="gamepad.svg" alt="" width="40" height="32">Games</h1>
+    <div class="tools">
+      <p class="desktop">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="3.5" width="20" height="13.5" rx="2"/>
+          <path d="M12 17v4m-4 0h8"/>
+        </svg>
+        Best on desktop
+      </p>
+      <button type="button" id="copy" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m10 7 2.6-2.6a5 5 0 0 1 7 7L17 14M7 10l-2.6 2.6a5 5 0 0 0 7 7L14 17M8.5 15.5l7-7"/>
+        </svg>
+        <span aria-live="polite">Copy link</span>
+      </button>
+      <input aria-label="Copy the games link" type="text" readonly hidden>
+    </div>
+  </header>
+
+  <main>
+    <a class="game city" href="https://brianmarkowitz.github.io/play-citybreak/"
+       aria-label="Play Citybreak" aria-describedby="city-mode city-pitch">
+      <img class="scene" src="citybreak.avif" width="1672" height="941"
+           alt="A ninja with a streaming red scarf dives between skyscrapers at sunrise.">
+      <div class="intro">
+        <p class="mode" id="city-mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 3 4 1 12 12-3 3L4 7zM14 21l7-7m-3.5 3.5 4 4M14.5 8.5 19 4l3-1-1 4-4.5 4.5M9 14l-4 4m2-3 3 3m-7-4 7 7m-3.5-3.5-4 4"/>
+          </svg>
+          Action <span>·</span> Solo &amp; co-op
+        </p>
+        <h2>City<span>break</span></h2>
+        <p class="pitch" id="city-pitch">Sprint up walls, leap between rooftops and cut skyscrapers down to size.</p>
+        <span class="play">Play Citybreak</span>
+      </div>
+    </a>
+
+    <a class="game hands" href="https://brianmarkowitz.github.io/play-good-hands/"
+       aria-label="Play Good Hands" aria-describedby="hands-mode hands-pitch">
+      <img class="scene" src="good-hands.jpg" width="1280" height="720"
+           alt="A tiny repair bot balances on a glowing hand in a sunlit workshop.">
+      <div class="intro">
+        <p class="mode" id="hands-mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.5 3.5C10.8 10.3 12 11.4 18 13c-6 1.5-7.2 2.8-8.5 9C8.3 15.8 7 14.5 1 13c6-1.6 7.3-2.7 8.5-9.5ZM19 2v6m-3-3h6m-2 12v4m-2-2h4"/>
+          </svg>
+          Puzzle adventure <span>·</span> Solo
+        </p>
+        <h2>Good Hands</h2>
+        <p class="pitch" id="hands-pitch">Borrow hands made of light to help a little repair bot find his maker.</p>
+        <span class="play">Play Good Hands</span>
+      </div>
+    </a>
+  </main>
+
+  <footer aria-label="Studios">
+    <span class="bmarko">bmarko</span>
+    <span class="cross">×</span>
+    <span class="entropy">Entropy Studios</span>
+  </footer>
 </body>
 </html>
