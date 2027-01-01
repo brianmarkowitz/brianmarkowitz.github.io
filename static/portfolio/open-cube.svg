@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="-4 -4 72 72" aria-hidden="true">
+  <rect class="tab-background" x="-4" y="-4" width="72" height="72" rx="15" fill="#0d0f12"/>
+  <path fill="#f7f7f5" d="M4 22.5 15.375 29v12L32 50.5l28-16v12l-28 16-28-16Z"/>
+  <path class="fold" fill="#ff794c" d="M4 17.5 32 1.5l28 16v12l-28 16L20.625 39V27L32 33.5l17.5-10-17.5-10-17.5 10Z"/>
+</svg>

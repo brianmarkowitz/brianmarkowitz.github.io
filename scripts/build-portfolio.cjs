@@ -178,7 +178,9 @@ const byId = Object.fromEntries(all.map((p) => [p.id, p])),
 const href = (p) => "work/" + p.slug + "/",
   two = (n) => String(n).padStart(2, "0");
 const urlBase = "https://brianmarkowitz.github.io/",
-  assetVersion = "20270101b";
+  assetVersion = "20270101c";
+const markPath = "static/portfolio/open-cube.svg";
+const mark = fs.readFileSync(path.join(root, markPath), "utf8").trim();
 const mail = "mailto:bmarko@gmail.com",
   linkedin = "https://www.linkedin.com/in/brian-markowitz-126709/",
   github = "https://github.com/brianmarkowitz";
@@ -204,7 +206,7 @@ const pageCapture = (filename, alt) => {
   if (!/^[a-z0-9-]+$/.test(filename) || !fs.existsSync(path.join(root, src))) {
     throw Error("Missing or invalid share image: " + src);
   }
-  return { src, alt, width: 1200, height: 630 };
+  return { src: `${src}?v=${assetVersion}`, alt, width: 1200, height: 630 };
 };
 const head = (title, description, prefix, page, image) => `<!doctype html>
 <html lang="en">
@@ -225,7 +227,9 @@ const head = (title, description, prefix, page, image) => `<!doctype html>
   <meta property="og:image:height" content="${image.height}">
   <meta property="og:image:alt" content="${esc(image.alt)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="${prefix}static/portfolio/monogram.svg?v=${assetVersion}" type="image/svg+xml">
+  <link rel="icon" href="${prefix}static/portfolio/open-cube-32.png?v=${assetVersion}" type="image/png" sizes="32x32">
+  <link rel="icon" href="${prefix}${markPath}?v=${assetVersion}" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="${prefix}static/portfolio/open-cube-180.png?v=${assetVersion}" sizes="180x180">
   <link rel="preload" href="${prefix}static/portfolio/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   ${motionBoot}
   <link rel="stylesheet" href="${prefix}styles.css?v=${assetVersion}">
@@ -238,14 +242,14 @@ const nav = (base) => `
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href="${base || "#top"}" aria-label="bm. Brian Markowitz portfolio home">bm<span>.</span></a>
-      <button id="motion-control" type="button" hidden aria-label="Pause motion"></button>
+      <a class="brand" href="${base || "#top"}" aria-label="Brian Markowitz portfolio home">${mark}${base ? "<span>Brian Markowitz</span>" : ""}</a>
       <nav aria-label="Main navigation">
         <a class="nav-link" href="${base}#index">Projects</a>
         <a class="nav-link" href="${base}games/">${icon("pad")}Games</a>
         <a class="nav-link" href="${base}#about">About</a>
         <a class="contact-link" href="${mail}"><span>Get in touch</span><span>Contact</span>${icon("ext")}</a>
       </nav>
+      <button id="motion-control" type="button" hidden aria-label="Pause motion"></button>
     </div>
   </header>`;
 const footer = `

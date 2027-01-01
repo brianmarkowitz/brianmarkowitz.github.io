@@ -12,7 +12,9 @@ The homepage, project pages and Games page share an animated backdrop in `motion
 2. Add vetted local images to `static/portfolio/` and include the source path, type, dimensions, caption, and descriptive alt text. The build requires a screenshot and HTTPS destination for public entries. For project overviews without an outbound link, use a reviewed screenshot from `scripts/reviewed-screens.cjs` or a labeled illustration. The screenshot exception is scoped to the exact project, asset path and type. Review the image itself before adding it, including every record, identifier and visible account. Keep private dashboards and personal records out of public assets. The existing Pages exclusions for legacy images are in `_config.yml`.
 3. Run `node scripts/build-portfolio.cjs` and include the regenerated homepage, project pages, and Markdown index with source changes. Pages serves the checked-in HTML.
 4. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`. Check desktop and mobile, original-size image links, featured navigation, the Games and Public projects filters, combined search and reset, and direct project and play links. Check the layout with scripts disabled and with reduced motion.
-5. When the homepage or game project introductions change, refresh their share previews in `static/portfolio/`. Capture the first 1200 × 630 pixels with reduced motion and save as `portfolio-showcase.jpg`, `citybreak-share.jpg` or `good-hands-share.jpg`.
+5. When the homepage or game project introductions change, refresh their share previews in `static/portfolio/`. Capture the first 1200 × 630 pixels with reduced motion and save as `portfolio-showcase.jpg`, `citybreak-share.jpg` or `good-hands-share.jpg`. Update the older `portfolio-showcase.png` URL with the same homepage capture.
+
+The header and favicon share [one SVG](static/portfolio/open-cube.svg). The header hides the dark tile behind the cube. For the PNG fallback, render the SVG at 32 × 32 with transparent corners. For the mobile home screen icon, render it at 180 × 180 on `#0d0f12`.
 
 ## Image sources
 
