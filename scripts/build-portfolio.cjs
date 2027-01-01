@@ -178,7 +178,7 @@ const byId = Object.fromEntries(all.map((p) => [p.id, p])),
 const href = (p) => "work/" + p.slug + "/",
   two = (n) => String(n).padStart(2, "0");
 const urlBase = "https://brianmarkowitz.github.io/",
-  assetVersion = "20270101";
+  assetVersion = "20270101b";
 const mail = "mailto:bmarko@gmail.com",
   linkedin = "https://www.linkedin.com/in/brian-markowitz-126709/",
   github = "https://github.com/brianmarkowitz";
@@ -229,14 +229,17 @@ const head = (title, description, prefix, page, image) => `<!doctype html>
   <link rel="preload" href="${prefix}static/portfolio/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   ${motionBoot}
   <link rel="stylesheet" href="${prefix}styles.css?v=${assetVersion}">
+  <link rel="stylesheet" href="${prefix}motion.css?v=${assetVersion}">
   <script defer src="${prefix}portfolio.js?v=${assetVersion}"></script>
 </head>
 `;
 const nav = (base) => `
+  <div class="backdrop" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="${base || "#top"}" aria-label="bm. Brian Markowitz portfolio home">bm<span>.</span></a>
+      <button id="motion-control" type="button" hidden aria-label="Pause motion"></button>
       <nav aria-label="Main navigation">
         <a class="nav-link" href="${base}#index">Projects</a>
         <a class="nav-link" href="${base}games/">${icon("pad")}Games</a>
@@ -281,10 +284,7 @@ const board = fs
   .readFileSync(path.join(root, "static/portfolio/software-stack.svg"), "utf8")
   .trim();
 const diagram = `<figure class="system-figure">${board}
-      <figcaption>
-        <span>Anatomy of a software system</span>
-        <button id="motion-control" type="button" hidden><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
-      </figcaption>
+      <figcaption>Anatomy of a software system</figcaption>
     </figure>`;
 const intro = `
 <section class="hero" id="work" aria-labelledby="intro-title">
@@ -385,7 +385,7 @@ fs.writeFileSync(
     "Explore Brian Markowitz’s data systems, apps and browser games, including Citybreak and Good Hands.",
     "",
     "",
-    pageCapture("portfolio-showcase", "Brian Markowitz’s engineering portfolio featuring a ninja leaping across the Citybreak skyline."),
+    pageCapture("portfolio-showcase", `Brian Markowitz’s engineering portfolio. ${featured[0].visual.alt}`),
   ) + `<body id="top">${nav("")}
 <main id="main">${intro}${index}${about}
 </main>${footer}`,

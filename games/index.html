@@ -17,12 +17,17 @@
   <meta property="og:image:alt" content="Citybreak’s ninja dives over the skyline beside the little repair bot from Good Hands riding a hand of light.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="gamepad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="games.css?v=20270101">
+  <link rel="stylesheet" href="games.css?v=20270101b">
+  <link rel="stylesheet" href="../motion.css?v=20270101b">
+  <script>try{if(localStorage.getItem("portfolio.motion")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}</script>
+  <script src="../portfolio.js?v=20270101b" defer></script>
   <script src="games.js" defer></script>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"></div>
   <header>
     <h1><img src="gamepad.svg" alt="" width="40" height="32">Games</h1>
+    <button id="motion-control" type="button" hidden aria-label="Pause motion"></button>
     <div class="tools">
       <p class="desktop">
         <svg viewBox="0 0 24 24" aria-hidden="true">

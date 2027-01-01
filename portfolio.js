@@ -2,9 +2,11 @@
 
 // The masthead is opaque by default, including when scripts are unavailable.
 const mast = document.querySelector(".mast");
-const updateMast = () => mast.classList.toggle("at-top", window.scrollY < 12);
-updateMast();
-window.addEventListener("scroll", updateMast, { passive: true });
+if (mast) {
+  const updateMast = () => mast.classList.toggle("at-top", window.scrollY < 12);
+  updateMast();
+  window.addEventListener("scroll", updateMast, { passive: true });
+}
 
 function setupIndex() {
   const list = document.getElementById("index-list");
@@ -137,12 +139,14 @@ function setupMotion() {
   let boardVisible = false;
 
   function update() {
-    const enabled = !preference.matches && !paused;
+    const running = !preference.matches && !paused && !document.hidden;
     root.dataset.motion = paused ? "paused" : "playing";
+    root.toggleAttribute("data-backdrop-running", running);
+    board?.toggleAttribute("data-ambient-active", running && boardVisible);
     if (!button) return;
     button.hidden = preference.matches;
-    button.querySelector(".motion-label").textContent = paused ? "Resume motion" : "Pause motion";
-    board.toggleAttribute("data-ambient-active", enabled && boardVisible && !document.hidden);
+    button.title = paused ? "Resume motion" : "Pause motion";
+    button.setAttribute("aria-label", button.title);
   }
   button?.addEventListener("click", () => {
     paused = !paused;
@@ -163,7 +167,7 @@ function setupMotion() {
   });
   update();
 
-  if (!("IntersectionObserver" in window)) return;
+  if (!mast || !("IntersectionObserver" in window)) return;
   function finishEntrance(event) {
     if (event.animationName === "arrive") event.target.classList.remove("arrived");
   }

@@ -1,0 +1,75 @@
+/* Both layers stay behind the content. Only their transforms and opacity move. */
+body { isolation: isolate; }
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+.backdrop::before, .backdrop::after {
+  content: "";
+  position: absolute;
+}
+.backdrop::before {
+  inset: -16%;
+  background:
+    radial-gradient(ellipse 43% 52% at 73% 36%, #24689d55, transparent),
+    radial-gradient(ellipse 36% 38% at 13% 74%, #da653c29, transparent);
+}
+.backdrop::after {
+  inset: -8%;
+  background: url("static/portfolio/contours.svg") center / max(100%, 128vh) max(100%, 50vw) no-repeat;
+  opacity: .72;
+}
+@media (orientation: portrait) {
+  .backdrop::after { background-position: 31% center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop::before { animation: glow 13s -5s ease-in-out infinite alternate paused; }
+  .backdrop::after { animation: flow 18s -8s ease-in-out infinite alternate paused; }
+  [data-backdrop-running] .backdrop::before,
+  [data-backdrop-running] .backdrop::after { animation-play-state: running; }
+}
+@keyframes glow {
+  from { transform: translate(-6%, 5%); opacity: .65; }
+  to { transform: translate(6%, -6%); opacity: 1; }
+}
+@keyframes flow {
+  from { transform: translate(-3.5%, -3.5%) rotate(-1deg); opacity: .52; }
+  to { transform: translate(3.5%, 3.5%) rotate(1deg); opacity: .86; }
+}
+#motion-control {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  min-width: 0;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffff42;
+  color: #c1c4c9;
+  padding: 0;
+}
+#motion-control[hidden] { display: none; }
+#motion-control:hover { border-color: currentColor; color: #fff; }
+#motion-control::before {
+  content: "";
+  box-sizing: border-box;
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+}
+[data-motion="paused"] #motion-control::before {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  margin-left: 3px;
+}
+@media print, (forced-colors: active) {
+  .backdrop { display: none; }
+}
+@media print {
+  #motion-control { display: none; }
+}

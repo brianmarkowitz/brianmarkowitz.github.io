@@ -1,6 +1,6 @@
 // Verified copy, deliberate public-link allowlist, media attribution, and editorial ordering.
 module.exports = {
-  featured: [30, 31, 18, 27, 11],
+  featured: [18, 30, 31, 27, 11],
   order: [
     30, 31, 29, 28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
     25, 6, 21, 26, 2, 5, 15, 1,

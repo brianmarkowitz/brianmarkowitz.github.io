@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="60" y1="840" x2="1150" y2="120">
+      <stop stop-color="#ff9469"/>
+      <stop offset=".29" stop-color="#fc9b74" stop-opacity=".36"/>
+      <stop offset=".5" stop-color="#8cb9da" stop-opacity=".68"/>
+      <stop offset=".7" stop-color="#78c9ff"/>
+      <stop offset="1" stop-color="#97cbff" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="800" y1="880" x2="1500" y2="420">
+      <stop stop-color="#799dc3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#80c9ff"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#d0efff"/>
+      <stop offset=".18" stop-color="#92d3ff" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#70b8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#sweep)">
+    <path opacity=".07" d="M-20 340C372 876 636 865 825 343S1302 135 1620 18"/>
+    <path opacity=".13" d="M-20 445C292 847 616 872 811 383S1281 170 1620 51"/>
+    <path opacity=".22" d="M-20 530C241 835 601 883 800 420S1256 191 1620 72"/>
+    <path opacity=".17" d="M-20 586C203 823 581 894 787 460S1230 206 1620 83"/>
+    <path opacity=".13" d="M-20 628C175 815 565 905 774 501S1208 215 1620 98"/>
+    <path opacity=".12" d="M-20 658C160 810 555 919 761 539S1188 223 1620 122"/>
+    <path opacity=".1" d="M-20 679C145 806 550 937 750 575S1167 232 1620 154"/>
+    <path opacity=".08" d="M-20 698C131 804 551 953 740 609S1145 246 1620 194"/>
+    <path opacity=".06" d="M-20 717C118 803 558 972 733 640S1124 269 1620 246"/>
+    <path opacity=".05" d="M-20 741C112 802 565 993 727 669S1100 300 1620 310"/>
+  </g>
+  <g stroke="url(#edge)">
+    <path opacity=".22" d="M452 1030C882 528 1397 926 1620 282"/>
+    <path opacity=".15" d="M473 1030C902 547 1445 913 1620 388"/>
+    <path opacity=".1" d="M510 1030C935 566 1461 921 1620 478"/>
+    <path opacity=".07" d="M561 1030C973 585 1474 934 1620 560"/>
+    <path opacity=".05" d="M638 1030C1013 607 1490 949 1620 636"/>
+  </g>
+  <g fill="url(#light)">
+    <circle cx="800" cy="420" r="14"/>
+    <circle cx="740" cy="609" r="10"/>
+    <circle cx="1434" cy="576" r="11"/>
+  </g>
+  <g fill="#b6e5ff">
+    <circle cx="252" cy="736" r="2.5" fill="#ffac80"/>
+    <circle cx="800" cy="420" r="2.5"/>
+    <circle cx="740" cy="609" r="1.8"/>
+    <circle cx="1434" cy="576" r="2"/>
+  </g>
+</svg>

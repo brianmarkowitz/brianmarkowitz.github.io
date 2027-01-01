@@ -2,9 +2,9 @@
 
 A static GitHub Pages portfolio with five featured case studies and 31 project pages. [Citybreak](work/citybreak/) and [Good Hands](work/good-hands/) have separate project and Play links. The [Games page](games/) also launches both games.
 
-Visitors can search, filter and switch between grid and list views. The browser history entry remembers those choices when returning from a project. The featured project changes only with the controls, arrow keys or a horizontal swipe. All projects and play links work without JavaScript.
+Visitors can search, filter and switch between grid and list views. The browser history entry remembers those choices when returning from a project. The carousel opens with [FluGlobe](work/fluglobe-visualization/) and changes only with the controls, arrow keys or a horizontal swipe. The project grid starts with the two games. All projects and play links work without JavaScript.
 
-Scroll effects and the architecture diagram respect reduced motion. The Pause motion button in About saves a site-wide preference in local storage when available. The diagram stops when offscreen or when the tab is hidden.
+The homepage, project pages and Games page share an animated backdrop in `motion.css`. The pause button in the header saves a site-wide preference in local storage when available. The background, scroll effects, hover animations and architecture diagram respect reduced motion. The backdrop and diagram pause in hidden tabs, and the diagram also pauses offscreen.
 
 ## Updating the site
 
