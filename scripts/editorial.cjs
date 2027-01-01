@@ -1,12 +1,13 @@
 // Verified copy, deliberate public-link allowlist, media attribution, and editorial ordering.
 module.exports = {
-  featured: [18, 27, 11],
+  featured: [30, 31, 18, 27, 11],
   order: [
-    29, 28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
+    30, 31, 29, 28, 16, 9, 13, 10, 17, 18, 27, 11, 14, 7, 3, 20, 4, 22, 8, 23, 19, 24, 12,
     25, 6, 21, 26, 2, 5, 15, 1,
   ],
-  publicIds: [9, 10, 11, 13, 16, 17, 18, 27, 28, 29],
+  publicIds: [9, 10, 11, 13, 16, 17, 18, 27, 28, 29, 30, 31],
   categories: {
+    games: "Games",
     "core-data": "Data systems",
     "intelligent-products": "AI & tools",
     "interface-labs": "Interfaces",
@@ -314,6 +315,40 @@ module.exports = {
       secondaryUrl: "https://github.com/gameofbitcoins/codex-usage-menubar",
       secondaryLabel: "Original project",
     },
+    30: {
+      slug: "citybreak",
+      discipline: "Action game",
+      role: "Game design",
+      access: "Browser · Solo & local co-op",
+      linkLabel: "Play Citybreak",
+      gallery: [
+        {
+          type: "Gameplay screenshot",
+          src: "static/portfolio/citybreak-westhaven.jpg",
+          width: 900,
+          height: 506,
+          caption: "Westhaven at street level",
+          alt: "The ninja faces a block of shops in Westhaven. Green Ki lights line the street, with the city map and climbing controls in view.",
+        },
+      ],
+    },
+    31: {
+      slug: "good-hands",
+      discipline: "Puzzle adventure",
+      role: "Game design",
+      access: "Browser · Solo",
+      linkLabel: "Play Good Hands",
+      gallery: [
+        {
+          type: "Gameplay screenshot",
+          src: "static/portfolio/good-hands-workshop.jpg",
+          width: 1600,
+          height: 900,
+          caption: "Crossing the wire above the workbench",
+          alt: "The repair bot balances on a string of lights between the workshop tools and a rain-streaked window.",
+        },
+      ],
+    },
   },
   media: {
     1: {
@@ -419,6 +454,22 @@ module.exports = {
       height: 486,
       caption: "Two example workspaces with different weekly reset times.",
       alt: "The Mac menu shows 74% remaining for Personal and 41% for Northwind, with resets on Monday and Thursday.",
+    },
+    30: {
+      type: "Game artwork",
+      src: "games/citybreak.avif",
+      width: 1672,
+      height: 941,
+      caption: "Citybreak by bmarko and Entropy Studios",
+      alt: "A ninja with a streaming red scarf dives between skyscrapers, sword raised above the skyline.",
+    },
+    31: {
+      type: "Game artwork",
+      src: "games/good-hands.jpg",
+      width: 1280,
+      height: 720,
+      caption: "Good Hands by bmarko and Entropy Studios",
+      alt: "A tiny repair bot balances on the palm of a glowing hand in a sunlit workshop.",
     },
   },
 };

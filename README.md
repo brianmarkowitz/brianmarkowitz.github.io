@@ -1,15 +1,24 @@
 # Brian Markowitz · Engineering portfolio
 
-A static GitHub Pages site with three featured case studies, a searchable gallery, and 29 shareable project pages. The featured work changes only when a visitor selects an arrow. Without JavaScript all three links and all 29 cards remain available. The animated architecture diagram in About respects reduced motion and has a persistent pause control.
+A static GitHub Pages portfolio with five featured case studies and 31 project pages. [Citybreak](work/citybreak/) and [Good Hands](work/good-hands/) have separate project and Play links. The [Games page](games/) also launches both games.
+
+Visitors can search, filter and switch between grid and list views. The browser history entry remembers those choices when returning from a project. The featured project changes only with the controls, arrow keys or a horizontal swipe. All projects and play links work without JavaScript.
+
+Scroll effects and the architecture diagram respect reduced motion. The Pause motion button in About saves a site-wide preference in local storage when available. The diagram stops when offscreen or when the tab is hidden.
 
 ## Updating the site
 
 1. Edit the inventory in `projects.js` and the presentation, ordering, and public destination allowlist in `scripts/editorial.cjs`. Preserve existing slugs when renaming a project. The featured list controls the homepage and the next case links.
 2. Add vetted local images to `static/portfolio/` and include the source path, type, dimensions, caption, and descriptive alt text. The build requires a screenshot and HTTPS destination for public entries. For project overviews without an outbound link, use a reviewed screenshot from `scripts/reviewed-screens.cjs` or a labeled illustration. The screenshot exception is scoped to the exact project, asset path and type. Review the image itself before adding it, including every record, identifier and visible account. Keep private dashboards and personal records out of public assets. The existing Pages exclusions for legacy images are in `_config.yml`.
 3. Run `node scripts/build-portfolio.cjs` and include the regenerated homepage, project pages, and Markdown index with source changes. Pages serves the checked-in HTML.
-4. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`. Check desktop and mobile, original-size image links, featured navigation, the public filter, combined search and reset, and direct project links. Check the layout with scripts disabled. Refresh the homepage share image if the opening view changes.
+4. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`. Check desktop and mobile, original-size image links, featured navigation, the Games and Public projects filters, combined search and reset, and direct project and play links. Check the layout with scripts disabled and with reduced motion.
+5. When the homepage or game project introductions change, refresh their share previews in `static/portfolio/`. Capture the first 1200 × 630 pixels with reduced motion and save as `portfolio-showcase.jpg`, `citybreak-share.jpg` or `good-hands-share.jpg`.
 
 ## Image sources
+
+The two game covers come from the existing Games page by bmarko and Entropy Studios. The build allows only the corresponding project to use each cover from `games/` and still requires a gameplay screenshot. The Citybreak capture shows the player at street level in Westhaven. The Good Hands capture shows the repair bot crossing the wire above the workbench. Both come from the games’ own development captures.
+
+DM Sans is served locally from `static/portfolio/fonts/`. The Latin variable font comes from `@fontsource-variable/dm-sans` 6.0.2 under the [SIL Open Font License](static/portfolio/fonts/OFL.txt).
 
 [Weekly for Codex](https://github.com/brianmarkowitz/weekly-for-codex) uses a native Ventura menu screenshot from the project's demo with fictional workspace readings. The original PNG is stored locally.
 

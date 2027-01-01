@@ -88,7 +88,7 @@ main::after {
   background: linear-gradient(#ffffff75, #ffffff35 85%, transparent);
   pointer-events: none;
 }
-.game {
+.poster {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -96,8 +96,6 @@ main::after {
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   padding-bottom: clamp(1.25rem, 6svh, 5rem);
-  color: inherit;
-  text-decoration: none;
   text-align: center;
   background: linear-gradient(var(--shade) 55%, var(--ink) 100%);
 }
@@ -166,13 +164,22 @@ h2 span { color: var(--accent); }
   max-width: 38ch;
   text-wrap: balance;
 }
+/* The link's name is its visible Play label. Its hit area spans the poster. */
+.game {
+  text-decoration: none;
+  margin-top: clamp(.7rem, 1.8svh, 1.5rem);
+}
+.game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .play {
   background: var(--accent);
   color: var(--ink);
   font-size: clamp(1.05rem, 1.33vw, 1.25rem);
   font-weight: 600;
   text-shadow: none;
-  margin-top: clamp(.7rem, 1.8svh, 1.5rem);
   padding: .85em 1.7em;
   min-width: 13em;
   border-radius: 3em;
@@ -186,10 +193,11 @@ h2 span { color: var(--accent); }
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.game:focus {
+.poster:focus-within {
   outline: 3px solid var(--accent);
   outline-offset: -6px;
 }
+.game:focus { outline: none; }
 .game:focus .play, button:focus-visible, input:focus-visible {
   outline: 2px solid white;
   outline-offset: 4px;
@@ -200,7 +208,7 @@ h2 span { color: var(--accent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .scene { transition: transform .7s cubic-bezier(.22, .68, .25, 1); }
   .play { transition: transform .25s, filter .25s; }
-  .game:hover .scene { transform: scale(1.035); }
+  .poster:hover .scene { transform: scale(1.035); }
   .game:hover .play { transform: translateY(-3px); }
   .game:active .play { transform: scale(.98); }
 }
@@ -211,7 +219,17 @@ footer {
   gap: 1.25rem;
   padding: 1rem 0 1.65rem;
 }
-.bmarko { font: 800 1.35rem/1 Barlow, sans-serif; letter-spacing: -.04em; }
+.bmarko {
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  color: inherit;
+  font: 800 1.35rem/1 Barlow, sans-serif;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+.bmarko svg { width: .66em; height: .66em; }
+.bmarko:hover, .bmarko:focus-visible { color: white; text-decoration: underline; }
 .cross { color: #7c818c; }
 .entropy {
   font: 800 .8rem/1 Barlow, sans-serif;
@@ -222,7 +240,7 @@ footer {
 @media (max-height: 46rem) {
   header { padding-block: .625rem; }
   footer { padding-block: .35rem 1rem; }
-  .game { padding-bottom: 1.75rem; }
+  .poster { padding-bottom: 1.75rem; }
 }
 @media (max-width: 48rem) {
   header { padding: .85rem 1.1rem; }
@@ -230,12 +248,13 @@ footer {
   h1 img { width: 2rem; }
   main { grid-template-columns: 1fr; }
   main::after { display: none; }
-  .game { grid-template-rows: clamp(12rem, 49vw, 20rem) auto; padding-bottom: 2rem; }
+  .poster { grid-template-rows: clamp(12rem, 49vw, 20rem) auto; padding-bottom: 2rem; }
   h2 { font-size: clamp(2.55rem, 13vw, 5.5rem); }
   .intro { gap: .62rem; padding-inline: 1rem; }
   .mode { font-size: .7rem; }
   .pitch { font-size: 1rem; }
-  .play { margin-top: .55rem; font-size: 1rem; }
+  .game { margin-top: .55rem; }
+  .play { font-size: 1rem; }
   footer { gap: .9rem; }
 }
 @media (max-width: 31rem) {
@@ -250,6 +269,6 @@ footer {
   button, input { grid-area: 1 / 2 / 3; }
 }
 @media (forced-colors: active) {
-  .game .scene { height: 100%; mask-image: none; }
+  .poster .scene { height: 100%; mask-image: none; }
   .play { border: 2px solid LinkText; }
 }

@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Citybreak’s ninja dives over the skyline beside the little repair bot from Good Hands riding a hand of light.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="gamepad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="games.css?v=20270101">
   <script src="games.js" defer></script>
 </head>
 <body>
@@ -42,8 +42,7 @@
   </header>
 
   <main>
-    <a class="game city" href="https://brianmarkowitz.github.io/play-citybreak/"
-       aria-label="Play Citybreak" aria-describedby="city-mode city-pitch">
+    <article class="poster city">
       <img class="scene" src="citybreak.avif" width="1672" height="941"
            alt="A ninja with a streaming red scarf dives between skyscrapers at sunrise.">
       <div class="intro">
@@ -55,12 +54,13 @@
         </p>
         <h2>City<span>break</span></h2>
         <p class="pitch" id="city-pitch">Sprint up walls, leap between rooftops and cut skyscrapers down to size.</p>
-        <span class="play">Play Citybreak</span>
+        <a class="game" href="https://brianmarkowitz.github.io/play-citybreak/" aria-describedby="city-mode city-pitch">
+          <span class="play">Play Citybreak</span>
+        </a>
       </div>
-    </a>
+    </article>
 
-    <a class="game hands" href="https://brianmarkowitz.github.io/play-good-hands/"
-       aria-label="Play Good Hands" aria-describedby="hands-mode hands-pitch">
+    <article class="poster hands">
       <img class="scene" src="good-hands.jpg" width="1280" height="720"
            alt="A tiny repair bot balances on a glowing hand in a sunlit workshop.">
       <div class="intro">
@@ -72,13 +72,15 @@
         </p>
         <h2>Good Hands</h2>
         <p class="pitch" id="hands-pitch">Borrow hands made of light to help a little repair bot find his maker.</p>
-        <span class="play">Play Good Hands</span>
+        <a class="game" href="https://brianmarkowitz.github.io/play-good-hands/" aria-describedby="hands-mode hands-pitch">
+          <span class="play">Play Good Hands</span>
+        </a>
       </div>
-    </a>
+    </article>
   </main>
 
   <footer aria-label="Studios">
-    <span class="bmarko">bmarko</span>
+    <a class="bmarko" href="../#index" aria-label="bmarko — Brian Markowitz’s portfolio" title="Brian Markowitz’s portfolio">bmarko<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <span class="cross">×</span>
     <span class="entropy">Entropy Studios</span>
   </footer>

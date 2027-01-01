@@ -461,6 +461,40 @@
     demoUrl: '',
     codeUrl: 'https://github.com/brianmarkowitz/weekly-for-codex',
     image: 'static/portfolio/weekly-for-codex.png'
+  },
+  {
+    id: 30,
+    title: 'Citybreak',
+    year: '2026',
+    status: 'Released',
+    systemId: 'games',
+    systemLabel: 'Games',
+    summary: 'Run up walls, cut through skyscrapers and leap to the next rooftop before the one under you falls.',
+    architecture: 'We built a city where the buildings are part of the action. A cut through one tower can bring down its neighbors. Crane Vision shows where the first tower will fall so you can plan a chain reaction and a way out.',
+    impact: 'Ride a collapsing tower down or jump clear and catch the next ledge with your sword. In local co-op, a second player steers a paper crane that can shield the ninja and collect power-ups.',
+    stack: 'JavaScript, Three.js, Rapier, WebGL 2, WebAssembly',
+    proof: 'Play solo or in local co-op in a desktop browser.',
+    tags: ['Video game', 'Browser game', '3D', 'Action', 'Ninja', 'Solo', 'Local co-op', 'Multiplayer', 'Physics', 'bmarko', 'Entropy Studios'],
+    demoUrl: 'https://brianmarkowitz.github.io/play-citybreak/',
+    codeUrl: '',
+    image: 'games/citybreak.avif'
+  },
+  {
+    id: 31,
+    title: 'Good Hands',
+    year: '2026',
+    status: 'Released',
+    systemId: 'games',
+    systemLabel: 'Games',
+    summary: 'Borrow hands made of light to help a little repair bot find his maker in a seaside town.',
+    architecture: 'We turned recorded gestures into moving platforms. Each brass cylinder holds a few seconds of movement. The game tracks the position of each finger so the bot can stand on it as you wind the gesture forward or backward.',
+    impact: 'Climb onto an open palm and wind it forward to reach a tiny door high above the workbench. Beyond the workshop, borrow a juggler’s hands at the fair and solve puzzles across five piers.',
+    stack: 'TypeScript, Three.js, Blender, Python',
+    proof: 'Play solo in a browser with a keyboard, mouse, touchscreen or controller.',
+    tags: ['Video game', 'Browser game', '3D', 'Puzzle adventure', 'Robot', 'Single player', 'Solo', 'Animation', 'bmarko', 'Entropy Studios'],
+    demoUrl: 'https://brianmarkowitz.github.io/play-good-hands/',
+    codeUrl: '',
+    image: 'games/good-hands.jpg'
   }
 ];
 

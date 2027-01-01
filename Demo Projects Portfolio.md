@@ -2,6 +2,8 @@
 
 Public portfolio overviews; a project being listed here does not grant access to the underlying system.
 
+- [Citybreak](work/citybreak/) · Action game · Run up walls, cut through skyscrapers and leap to the next rooftop before the one under you falls.
+- [Good Hands](work/good-hands/) · Puzzle adventure · Borrow hands made of light to help a little repair bot find his maker in a seaside town.
 - [Weekly for Codex](work/weekly-for-codex/) · macOS development · A menu bar app for older Macs running macOS Ventura. Check weekly Codex limits and reset times without upgrading macOS.
 - [Forever Paws](work/forever-paws/) · Product development · A guided memorial builder that turns a pet’s photos and memories into a shareable page.
 - [Interactive Résumé](work/brian-resume/) · Interfaces · Explore my career as a database diagram. Select a table to see the projects, skills and experience behind it.

@@ -46,8 +46,19 @@ const screenshotTypes = new Set([
   "Archived screenshot",
   "Public screenshot",
   "Demo screenshot",
+  "Gameplay screenshot",
 ]);
+// The two existing game covers live outside static/. Keep the exception tied
+// to the approved work and path, and never present key art as a screenshot.
+const gameCovers = {
+  30: "games/citybreak.avif",
+  31: "games/good-hands.jpg",
+};
+const approvedCover = (visual, id) =>
+  allowed.has(id) && visual.type === "Game artwork" &&
+  Object.hasOwn(gameCovers, id) && visual.src === gameCovers[id];
 function checkVisual(visual, project, id) {
+  const cover = approvedCover(visual, id);
   const reviewed = reviewedScreens[id];
   const approvedScreen =
     allowed.has(id) ||
@@ -55,7 +66,7 @@ function checkVisual(visual, project, id) {
       reviewed?.type === visual.type &&
       visual.src.startsWith("static/portfolio/screens/"));
   if (
-    !illustrationTypes.has(visual.type) &&
+    !cover && !illustrationTypes.has(visual.type) &&
     (!approvedScreen || !screenshotTypes.has(visual.type))
   ) {
     throw Error("Invalid visual or private screenshot: " + project);
@@ -64,7 +75,7 @@ function checkVisual(visual, project, id) {
     throw Error("Missing media alt text: " + project);
   }
   if (
-    !/^static\/[a-zA-Z0-9_./-]+$/.test(visual.src) ||
+    (!cover && !/^static\/[a-zA-Z0-9_./-]+$/.test(visual.src)) ||
     visual.src.split("/").includes("..") ||
     !fs.existsSync(path.join(root, visual.src))
   ) {
@@ -150,7 +161,9 @@ const all = [...rawProjects, couple, paws]
     if (reviewedScreens[p.id] && x.visual.src !== reviewedScreens[p.id].src) {
       throw Error("Expected the reviewed screenshot for " + x.name);
     }
-    if (pub && (!x.url || !screenshotTypes.has(x.visual.type))) {
+    const hasScreen = screenshotTypes.has(x.visual.type) ||
+      (approvedCover(x.visual, p.id) && x.gallery.some((m) => m.type === "Gameplay screenshot"));
+    if (pub && (!x.url || !hasScreen)) {
       throw Error(
         "Public project needs a destination and a real screenshot: " + x.name,
       );
@@ -165,125 +178,230 @@ const byId = Object.fromEntries(all.map((p) => [p.id, p])),
 const href = (p) => "work/" + p.slug + "/",
   two = (n) => String(n).padStart(2, "0");
 const urlBase = "https://brianmarkowitz.github.io/",
-  cssVersion = "20261212-showcase";
-const arrows = {
-  right: '<span class="arrow" aria-hidden="true">→</span>',
-  ext: '<span class="arrow" aria-hidden="true">↗</span>',
-  down: '<span class="arrow" aria-hidden="true">↓</span>',
-};
+  assetVersion = "20270101";
 const mail = "mailto:bmarko@gmail.com",
   linkedin = "https://www.linkedin.com/in/brian-markowitz-126709/",
   github = "https://github.com/brianmarkowitz";
-const link = (url, label, c = "inline-link", arrow = "ext") =>
-  `<a href="${esc(url)}" class="${c}">${esc(label)} ${arrows[arrow] || ""}</a>`;
+const paths = {
+  right: "M4 12h16m-7-7 7 7-7 7",
+  left: "M20 12H4m7-7-7 7 7 7",
+  up: "M12 20V4m-7 7 7-7 7 7",
+  down: "M12 4v16m-7-7 7 7 7-7",
+  ext: "M5 19 19 5M6 5h13v13",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  list: "M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
+  pad: "M8 5h8c3 0 4.4 2.2 5 5l1 6a2.7 2.7 0 0 1-4.6 2.4L14.7 16H9.3l-2.7 2.4A2.7 2.7 0 0 1 2 16l1-6c.6-2.8 2-5 5-5ZM5.8 10.5h4m-2-2v4m6.6-1.2h.2m2.5-2.2h.2",
+};
+const icon = (name) => name
+  ? `<svg class="icon icon-${name}" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+  : "";
+const link = (url, text, c = "inline-link", arrow = "ext") =>
+  `<a href="${esc(url)}" class="${c}">${esc(text)}${icon(arrow)}</a>`;
 const motionBoot = `<script>try{if(localStorage.getItem("portfolio.motion")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}</script>`;
+const pageCapture = (filename, alt) => {
+  const src = "static/portfolio/" + filename + ".jpg";
+  if (!/^[a-z0-9-]+$/.test(filename) || !fs.existsSync(path.join(root, src))) {
+    throw Error("Missing or invalid share image: " + src);
+  }
+  return { src, alt, width: 1200, height: 630 };
+};
 const head = (title, description, prefix, page, image) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#12191b">${page === "" ? motionBoot : ""}<title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${urlBase + page}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${urlBase + page}">${image ? `<meta property="og:image" content="${urlBase + esc(image)}">` : ""}<link rel="icon" href="${prefix}static/portfolio/monogram.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}styles.css?v=${cssVersion}"></head>`;
-const nav = (base) =>
-  `<a class="skip" tabindex="0" href="#main">Skip to content</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="${base || "#top"}" aria-label="Brian Markowitz portfolio home"><img src="${base}static/portfolio/monogram.svg" alt="" width="36" height="36"><span>Brian Markowitz</span></a><nav aria-label="Main navigation"><a class="nav-link" href="${base}#work"><span class="nav-full">Featured work</span><span class="nav-short">Work</span></a><a class="nav-link" href="${base}#index"><span class="nav-full">All projects</span><span class="nav-short">Index</span></a>${link(base + "#about", "About", "nav-link", "")}<a class="contact-link" href="${mail}">Contact ${arrows.ext}</a></nav></div></header>`;
-const footer = (base) =>
-  `<footer class="site-foot"><div class="wrap foot-inner"><span>Brian Markowitz <b>/</b> Engineering portfolio</span>${link("#top", "Back to top", "foot-link", "")}</div></footer>`;
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0f12">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${urlBase + page}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${urlBase + page}">
+  <meta property="og:image" content="${urlBase + esc(image.src)}">
+  <meta property="og:image:width" content="${image.width}">
+  <meta property="og:image:height" content="${image.height}">
+  <meta property="og:image:alt" content="${esc(image.alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="${prefix}static/portfolio/monogram.svg?v=${assetVersion}" type="image/svg+xml">
+  <link rel="preload" href="${prefix}static/portfolio/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  ${motionBoot}
+  <link rel="stylesheet" href="${prefix}styles.css?v=${assetVersion}">
+  <script defer src="${prefix}portfolio.js?v=${assetVersion}"></script>
+</head>
+`;
+const nav = (base) => `
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="${base || "#top"}" aria-label="bm. Brian Markowitz portfolio home">bm<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="${base}#index">Projects</a>
+        <a class="nav-link" href="${base}games/">${icon("pad")}Games</a>
+        <a class="nav-link" href="${base}#about">About</a>
+        <a class="contact-link" href="${mail}"><span>Get in touch</span><span>Contact</span>${icon("ext")}</a>
+      </nav>
+    </div>
+  </header>`;
+const footer = `
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>Brian Markowitz <b>/</b> Engineering portfolio</span>
+      ${link("#top", "Back to top", "foot-link", "up")}
+    </div>
+  </footer>
+</body>
+</html>
+`;
 const label = (n, s) =>
   `<p class="kicker"><span>${n}</span><i aria-hidden="true"></i>${s}</p>`;
 const tags = (xs) =>
   `<ul class="tags" aria-label="Technologies and methods">${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const picture = (m, base, priority = false) =>
-  `<img src="${base + esc(m.src)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-const img = (m, base, priority = false) =>
-  `<figure class="plate"><a class="plate-content" href="${base + esc(m.src)}">${picture(m, base, priority)}<span>View full image ${arrows.ext}</span></a><figcaption><strong>${esc(m.type)}</strong> ${esc(m.caption)}</figcaption></figure>`;
+  `<img src="${base + esc(m.src)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+const img = (m, base, priority = false) => `
+    <figure class="plate">
+      <a class="plate-content" href="${base + esc(m.src)}">${picture(m, base, priority)}<span>View full image ${icon("ext")}</span></a>
+      <figcaption><strong>${esc(m.type)}</strong> ${esc(m.caption)}</figcaption>
+    </figure>`;
 const showcases = featured
-  .map(
-    (p, i) =>
-      `<a href="${href(p)}" class="showcase" aria-label="Read the ${esc(p.name)} case study" ${i ? "hidden" : ""}>
-     ${picture(p.visual, "", i === 0)}
-     <span class="showcase-caption"><span>${two(i + 1)} / ${two(featured.length)}</span> ${esc(p.name)} ${arrows.right}</span>
-   </a>`,
-  )
+  .map((p, i) => `
+        <a href="${href(p)}" class="showcase ${p.systemId === "games" ? "cover" : "screen"}" aria-label="Featured project ${esc(p.name)} — Read case study"${i ? " hidden" : ""}>
+          <span class="feature-visual">${picture(p.visual, "", i === 0)}</span>
+          <span class="showcase-caption">
+            <span class="feature-label">Featured project</span>
+            <span class="feature-title">${esc(p.name)}${icon("ext")}</span>
+          </span>
+        </a>`)
   .join("");
-// Keep the board inline so reduced-motion follows the page, even in browsers
-// that handle the preference differently inside an image document.
+// Inline the architecture drawing so the same motion preference applies to it.
 const board = fs
   .readFileSync(path.join(root, "static/portfolio/software-stack.svg"), "utf8")
   .trim();
-const diagram = `<figure class="system-figure">${board}<figcaption><span class="board-caption">Anatomy of a software system</span><button id="motion-control" class="motion-control" type="button" aria-controls="portfolio-board"><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button></figcaption></figure>`;
-const intro = `<section class="hero"><div class="wrap hero-inner">
-  <div class="hero-type">
-    <p class="hero-label"><i aria-hidden="true"></i>Engineering portfolio</p>
-    <h1>Brian<br>Markowitz<span>.</span></h1>
-    <p class="hero-role">Principal data architect <span>&amp;</span> software developer</p>
-    <p class="hero-blurb">I build data systems for scientific research and software for everyday life, from an interactive atlas to an alarm for two.</p>
-    <div class="hero-actions">${link("#index", "Explore all " + all.length + " projects", "action", "down")}${link(byId[16].url || href(byId[16]), "Interactive résumé", "hero-text-link")}</div>
-  </div>
-  <section id="work" class="featured" aria-label="Featured case studies">
-    <div aria-live="polite" aria-atomic="true">${showcases}</div>
-    <div class="stepper" hidden>
-      <button type="button" aria-label="Previous case study">←</button>
-      <button type="button" aria-label="Next case study">→</button>
+const diagram = `<figure class="system-figure">${board}
+      <figcaption>
+        <span>Anatomy of a software system</span>
+        <button id="motion-control" type="button" hidden><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
+      </figcaption>
+    </figure>`;
+const intro = `
+<section class="hero" id="work" aria-labelledby="intro-title">
+  <div class="wrap hero-inner">
+    <div class="hero-type">
+      <p class="eyebrow">Engineering portfolio</p>
+      <h1 id="intro-title">Brian<br>Markowitz<span>.</span></h1>
+      <p class="hero-role">Principal data architect <span>&amp;</span> software developer</p>
+      <p class="hero-blurb">I build data systems for scientific research, apps for everyday life and games you can play in a browser.</p>
+      <div class="hero-actions">
+        ${link("#index", "Explore projects", "action", "down")}
+        ${link(byId[16].url || href(byId[16]), "Interactive résumé", "text-link")}
+      </div>
     </div>
-    <noscript>${featured
+    <section class="featured" aria-label="Featured case studies" aria-roledescription="carousel">
+      <div class="slides" aria-live="polite" aria-atomic="true">${showcases}
+      </div>
+      <div class="stepper" hidden>
+        <span class="position"><span id="slide-number">01</span> / ${two(featured.length)}</span>
+        <button type="button" aria-label="Previous case study">${icon("left")}</button>
+        <button type="button" aria-label="Next case study">${icon("right")}</button>
+      </div>
+    </section>
+    <noscript><p class="other-features">More featured work ${featured
       .slice(1)
-      .map((p) => link(href(p), p.name, "hero-text-link", "right"))
-      .join("")}</noscript>
-  </section>
-</div></section>`;
-const filters = ["all", "public", ...Object.keys(content.categories)]
-  .map(
-    (key, i) =>
-      `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${i === 0 ? "All" : key === "public" ? "Public projects" : esc(content.categories[key])}</button>`,
-  )
-  .join("");
+      .map((p) => link(href(p), p.name, "text-link", "right"))
+      .join("")}</p></noscript>
+  </div>
+</section>`;
+const filters = ["all", ...Object.keys(content.categories), "public"]
+  .map((key, i) => `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${key === "games" ? icon("pad") : ""}${i === 0 ? "All" : key === "public" ? "Public projects" : esc(content.categories[key])}</button>`)
+  .join("\n        ");
 function mediaLabel(p) {
+  if (p.systemId === "games") return "Browser game";
   if (p.url) return "Public project";
   if (illustrationTypes.has(p.visual.type)) return "Illustration";
   return p.visual.type;
 }
 const cards = all
-  .map(
-    (p) => `
-  <li class="index-card" data-group="${esc(p.systemId)}" data-public="${Boolean(p.url)}" data-search="${esc([p.title, p.name, p.discipline, content.categories[p.systemId], p.brief, p.contribution, p.tech.join(" "), p.tags.join(" ")].join(" ").toLowerCase())}">
-    <a class="index-card-link" href="${href(p)}" aria-labelledby="project-${p.id}">
-      <div class="index-card-art plate-${p.id}${screenshotTypes.has(p.visual.type) ? " screenshot" : ""}">${picture(p.visual, "")}</div>
+  .map((p) => {
+    const search = [p.title, p.name, p.discipline, content.categories[p.systemId], p.brief, p.contribution, ...p.tech, ...p.tags];
+    return `
+    <li class="index-card" data-group="${esc(p.systemId)}" data-public="${Boolean(p.url)}" data-search="${esc(search.join(" ").toLowerCase())}">
+      <div class="index-card-art plate-${p.id}${screenshotTypes.has(p.visual.type) ? " screenshot" : ""}">
+        ${picture(p.visual, "")}
+      </div>
       <div class="index-card-copy">
         <div class="index-card-meta"><span>${esc(p.discipline)}</span><span>${esc(mediaLabel(p))}</span></div>
-        <h3 id="project-${p.id}">${esc(p.name)}${arrows.right}</h3>
+        <h3 id="project-${p.id}">${link(href(p), p.name, "index-card-link", "right")}</h3>
         <p>${esc(p.brief)}</p>
-      </div>
-    </a>
-  </li>`,
-  )
+      </div>${p.systemId === "games" && p.url ? `
+      <a class="play-link" href="${esc(p.url)}" aria-label="${esc(p.linkLabel)}">Play</a>` : ""}
+    </li>`;
+  })
   .join("");
-const index = `<section class="index-section section" id="index" aria-labelledby="index-title"><div class="wrap">
-  <div class="section-heading"><h2 id="index-title">Projects<span>.</span></h2><span id="count" role="status">${all.length} projects</span></div>
-  <div id="controls" hidden><div class="index-tools">
-    <div role="group" aria-label="Filter projects" class="filters">${filters}</div>
-    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="1.7"/></svg><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"></label>
-  </div></div>
-  <ol class="index-list" id="index-list">${cards}</ol>
-  <div class="index-empty" id="index-empty" hidden><h3>No matching projects</h3><p>Try another term or clear the filters.</p><button id="reset" class="plain-button">Clear filters</button></div>
-</div></section>`;
-const about = `<section class="about section" id="about" aria-labelledby="about-title"><div class="wrap about-grid"><div class="about-copy"><h2 id="about-title">About me<span>.</span></h2><p>I work on both sides of the screen. In research software, I design how records move through a system and how an operator can spot and recover from a failed run. In my own apps, I get to follow a problem all the way from the first idea to the App Store.</p><div class="contacts">${link(mail, "Email Brian", "action", "right")}${link(linkedin, "LinkedIn", "hero-text-link")}${link(github, "GitHub", "hero-text-link")}</div></div>${diagram}</div></section>`;
+const index = `
+<section class="index-section section" id="index" aria-labelledby="index-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2 id="index-title">Projects</h2>
+      <span id="count" role="status" aria-atomic="true"><span>${all.length}</span><span class="sr"> projects</span></span>
+      <label class="search" hidden>${icon("search")}<span class="sr">Search projects</span><input type="search" id="search" placeholder="Search projects" autocomplete="off"></label>
+    </div>
+    <div id="controls" hidden>
+      <div role="group" aria-label="Filter projects" class="filters">
+        ${filters}
+      </div>
+      <div class="view-switch" role="group" aria-label="Project layout">
+        <button type="button" data-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="true">${icon("grid")}</button>
+        <button type="button" data-view="list" aria-label="List view" title="List view" aria-pressed="false">${icon("list")}</button>
+      </div>
+    </div>
+    <ol class="index-list" id="index-list">${cards}
+    </ol>
+    <div class="index-empty" id="index-empty" hidden>
+      <h3>No matching projects</h3>
+      <p>Try another term or clear the filters.</p>
+      <button id="reset" class="plain-button">Clear filters</button>
+    </div>
+  </div>
+</section>`;
+const about = `
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <h2 id="about-title">About me<span>.</span></h2>
+      <p>I’m Brian Markowitz, a principal data architect and software developer. I help research teams track how data moves through their systems and recover when a step fails.</p>
+      <p>My personal projects often start with a question. Can an alarm wake just one person? Could a database diagram double as a résumé? What if you could climb a skyscraper and then cut it in half?</p>
+      <div class="contacts">${link(mail, "Email Brian", "action")}${link(linkedin, "LinkedIn", "text-link")}${link(github, "GitHub", "text-link")}</div>
+    </div>
+    ${diagram}
+  </div>
+</section>`;
 fs.writeFileSync(
   path.join(root, "index.html"),
   head(
     "Brian Markowitz | Software Development & Data Architecture",
-    "Engineering portfolio of Brian Markowitz. Explore case studies in iOS development, data architecture, and web applications, plus an index of selected projects.",
+    "Explore Brian Markowitz’s data systems, apps and browser games, including Citybreak and Good Hands.",
     "",
     "",
-    "static/portfolio/portfolio-showcase.png",
-  ) +
-    `<body id="top">${nav("")}<main id="main">${intro}${index}${about}</main>${footer("")}<script defer src="portfolio.js?v=${cssVersion}"></script></body></html>\n`,
+    pageCapture("portfolio-showcase", "Brian Markowitz’s engineering portfolio featuring a ninja leaping across the Citybreak skyline."),
+  ) + `<body id="top">${nav("")}
+<main id="main">${intro}${index}${about}
+</main>${footer}`,
 );
 for (const p of all) {
   const base = "../../",
+    isGame = p.systemId === "games",
     ix = featured.indexOf(p),
     next = ix < 0 ? null : featured[(ix + 1) % featured.length],
     source = p.sourceArchive && base + p.sourceArchive,
     download = p.appDownload || source,
     primary = download
       ? link(download, p.appDownload ? "Download for Mac" : "Download source ZIP", "action", "down") +
-        link(p.url, p.linkLabel, "hero-text-link")
+        link(p.url, p.linkLabel, "text-link")
       : p.url
-      ? link(p.url, p.linkLabel, "action")
+      ? link(p.url, p.linkLabel, isGame ? "action launch" : "action")
       : link(
           mail + "?subject=" + encodeURIComponent("Portfolio: " + p.name),
           "Discuss this work",
@@ -300,28 +418,33 @@ for (const p of all) {
   }
   if (download && p.secondaryUrl)
     downloads.push(link(p.secondaryUrl, p.secondaryLabel));
-  const meta = [...(p.role ? [["My role", p.role]] : []), ["Access", p.access]];
+  const meta = [...(p.role ? [["My role", p.role]] : []), [isGame ? "Play modes" : "Access", p.access]];
+  if (isGame) meta.push(["Credits", "bmarko × Entropy Studios"]);
+  const secondary = isGame
+    ? link(base + "games/", "Both games", "text-link", "right")
+    : !download && p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "text-link") : "";
   const notes = (n, title, text) =>
-    `<section class="note"><div>${label(n, title)}</div><p>${esc(text)}</p></section>`;
+    `<section class="note"><h2 class="kicker"><span>${n}</span>${esc(title)}</h2><p>${esc(text)}</p></section>`;
   const gallery = p.gallery.map((m) => img(m, base)).join("");
   const details = `<main id="main">
     <section class="detail-hero"><div class="wrap">
-      <a class="back" href="../../#index">← All projects</a>
+      <a class="back" href="../../#index">${icon("left")}All projects</a>
       <div class="detail-grid">
         <div>
           ${label(ix < 0 ? "Project" : "Case " + two(ix + 1), esc(p.discipline))}
           <h1>${esc(p.name)}<span>.</span></h1>
           <p class="detail-deck">${esc(p.brief)}</p>
-          <div class="contacts">${primary}${!download && p.secondaryUrl ? link(p.secondaryUrl, p.secondaryLabel, "hero-text-link") : ""}</div>
+          <div class="contacts">${primary}${secondary}</div>
+          ${isGame ? `<p class="play-note">${esc(p.proof)}</p>` : ""}
         </div>
         ${img(p.visual, base, true)}
       </div>
     </div></section>
     <div class="wrap article-grid">
       <div class="article-body">
-        ${notes("01", "What I built", p.contribution)}
-        ${notes("02", "What it enables", p.outcome)}
-        <section class="note">${label("03", "Tools & methods")}${tags(p.tech)}</section>${download && p.installNote ? notes("04", "Installation", p.installNote) : ""}
+        ${notes("01", isGame ? "Game design" : "What I built", p.contribution)}
+        ${notes("02", isGame ? "How to play" : "What it enables", p.outcome)}
+        <section class="note"><h2 class="kicker"><span>03</span>Tools &amp; methods</h2>${tags(p.tech)}</section>${download && p.installNote ? notes("04", "Installation", p.installNote) : ""}
         ${gallery}
       </div>
       <aside class="detail-meta">
@@ -333,10 +456,13 @@ for (const p of all) {
   </main>`.replace(/^[ \t]+$/gm, "");
   const dir = path.join(root, href(p));
   fs.mkdirSync(dir, { recursive: true });
+  const preview = approvedCover(p.visual, p.id)
+    ? pageCapture(p.slug + "-share", `${p.name} project page. ${p.visual.alt}`)
+    : p.visual;
   fs.writeFileSync(
     path.join(dir, "index.html"),
-    head(p.name + " | Brian Markowitz", p.brief, base, href(p), p.visual?.src) +
-      `<body id="top">${nav(base)}${details}${footer(base)}</body></html>\n`,
+    head(p.name + " | Brian Markowitz", p.brief, base, href(p), preview) +
+      `<body id="top">${nav(base)}\n${details}${footer}`,
   );
 }
 fs.writeFileSync(
