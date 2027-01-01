@@ -1,5 +1,6 @@
 # Keep vetted site imagery separate from unlinked legacy captures. Git history is unchanged.
 exclude:
+  - "AGENTS.md"
   - "HANDOFF.md"
   - "scripts/illustrations.md"
   - "Gemfile"
